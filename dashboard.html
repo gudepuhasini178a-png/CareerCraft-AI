@@ -5,53 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CareerCraft AI — Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;color:#2A1630;background:linear-gradient(180deg,#FFE0EC 0%,#FFC9DE 30%,#E6C6FF 62%,#FFF3D6 100%);min-height:100vh}
+body{font-family:'Inter',sans-serif;color:#F7E7CE;background:#080B16;min-height:100vh;overflow-x:hidden}
 button,input,textarea,select{font-family:'Inter',sans-serif}
 button{cursor:pointer;border:0}
-.top{max-width:1240px;margin:auto;padding:14px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-family:'Cinzel',serif;font-weight:700;letter-spacing:2px;font-size:20px}
-.logo span{font-family:'Instrument Serif',serif;font-weight:400;background:linear-gradient(90deg,#FF2E8A,#7A3AFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:22px}
-.pill{background:rgba(255,255,255,.65);backdrop-filter:blur(14px);border:1px solid #fff;padding:9px 14px;border-radius:100px;font-size:12px;font-weight:700}
-.wrap{max-width:1240px;margin:auto;padding:14px 24px 40px}
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.32) 45%,rgba(255,255,255,.55));backdrop-filter:blur(28px);border:1px solid #fff;border-radius:28px;box-shadow:0 25px 60px rgba(180,40,120,.22);padding:22px}
-h1{font-family:'Cinzel',serif;font-size:30px;line-height:1.1}
-h1 i{font-family:'Instrument Serif',serif;font-weight:400;font-size:36px;background:linear-gradient(90deg,#FF2E8A,#7A3AFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-h2{font-size:18px;margin-bottom:4px}.small{font-size:13px;color:#6B2A50;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(155deg,#05070E 0%,#0B1124 38%,#131B36 68%,#1B1D2C 85%,#292116 100%)}
+.blob{position:fixed;border-radius:50%;filter:blur(56px);z-index:1;pointer-events:none;animation:blobDrift 10s ease-in-out infinite}
+@keyframes blobDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.08)}}
+.b1{width:520px;height:520px;background:radial-gradient(circle,rgba(36,59,115,.55),rgba(17,27,58,.25) 58%,transparent 72%);left:-120px;top:-100px;opacity:.9}
+.b2{width:460px;height:460px;background:radial-gradient(circle,rgba(230,199,139,.22),rgba(212,175,55,.08) 58%,transparent 72%);right:-90px;bottom:-130px;opacity:.9;animation-duration:12s;animation-delay:-3s}
+.b3{width:580px;height:320px;background:radial-gradient(circle,rgba(30,48,96,.5),rgba(212,175,55,.16) 55%,transparent 75%);left:50%;transform:translateX(-50%);bottom:-130px;opacity:.9}
+.top{position:relative;z-index:5;max-width:1240px;margin:auto;padding:14px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:'Cinzel',serif;font-weight:700;letter-spacing:2px;font-size:20px;color:#F7E7CE}
+.logo span{font-family:'Instrument Serif',serif;font-weight:400;background:linear-gradient(90deg,#F7E7CE,#E6C78B,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:22px}
+.pill{background:rgba(16,23,46,.92);backdrop-filter:blur(14px);border:1px solid rgba(230,199,139,.35);color:#F7E7CE;padding:9px 14px;border-radius:100px;font-size:12px;font-weight:700}
+.wrap{position:relative;z-index:5;max-width:1240px;margin:auto;padding:14px 24px 40px}
+.glass{background:linear-gradient(145deg,rgba(17,24,46,.92),rgba(9,13,26,.96));backdrop-filter:blur(28px);border:1px solid rgba(230,199,139,.28);border-radius:28px;box-shadow:0 24px 60px rgba(4,7,18,.8),inset 0 1px 0 rgba(165,180,235,.15);padding:22px}
+h1{font-family:'Cinzel',serif;font-size:30px;line-height:1.1;color:#F7E7CE}
+h1 i{font-family:'Instrument Serif',serif;font-weight:400;font-size:36px;background:linear-gradient(90deg,#F7E7CE,#E6C78B,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:18px;margin-bottom:4px;color:#F7E7CE}.small{font-size:13px;color:#A7B1C8;line-height:1.6}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
-.side{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#fff;z-index:200;transition:.3s;box-shadow:20px 0 60px rgba(0,0,0,.2);padding:22px;overflow-y:auto}
+.side{position:fixed;top:0;left:-300px;width:280px;height:100%;background:linear-gradient(180deg,#0B1021,#070A14);border-right:1px solid rgba(230,199,139,.28);z-index:200;transition:.3s;box-shadow:20px 0 60px rgba(0,0,0,.85);padding:22px;overflow-y:auto}
 .side.open{left:0}
-.side h3{font-family:'Cinzel',serif;font-size:20px;margin-bottom:4px}
-.side button{display:block;width:100%;text-align:left;background:transparent;padding:12px 12px;border-radius:12px;font-weight:700;font-size:14px;color:#2A1630}
-.side button:hover{background:#FFF0F7}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:150}
+.side h3{font-family:'Cinzel',serif;font-size:20px;margin-bottom:4px;color:#F7E7CE}
+.side button{display:block;width:100%;text-align:left;background:transparent;padding:12px 12px;border-radius:12px;font-weight:700;font-size:14px;color:#E2E8F0}
+.side button:hover{background:rgba(230,199,139,.12);color:#E6C78B}
+.overlay{position:fixed;inset:0;background:rgba(4,7,18,.72);display:none;z-index:150}
 .overlay.show{display:block}
-.quote{margin-top:16px;background:rgba(255,255,255,.55);border:1px solid #fff;border-radius:20px;padding:18px 20px}
-.quote span{font-size:11px;letter-spacing:2px;font-weight:800;color:#9B1A6B}
-.quote b{font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.4;display:block;margin-top:6px;color:#2A1630}
-.quote p{font-size:12px;color:#6B2A50;margin-top:6px}
+.quote{margin-top:16px;background:linear-gradient(135deg,rgba(20,28,54,.9),rgba(13,18,36,.95));border:1px solid rgba(230,199,139,.34);border-radius:20px;padding:18px 20px}
+.quote span{font-size:11px;letter-spacing:2px;font-weight:800;color:#E6C78B}
+.quote b{font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.4;display:block;margin-top:6px;color:#F7E7CE}
+.quote p{font-size:12px;color:#C8A252;margin-top:6px}
 .page{display:none}.page.show{display:block}
-label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#6B2A50;display:block;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.78);outline:none;font-size:14px}
+label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#E6C78B;display:block;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(230,199,139,.26);background:#121931;color:#F7E7CE;outline:none;font-size:14px}
+input::placeholder,textarea::placeholder{color:#7582A1}
 textarea{min-height:84px;resize:vertical}
-.btn{background:linear-gradient(90deg,#FF2E8A,#8A3AFF);color:#fff;padding:14px 26px;border-radius:100px;font-weight:800;font-size:14px;box-shadow:0 14px 28px rgba(255,46,138,.35);margin-top:16px}
-.btn-dark{background:#2A1630;color:#fff;padding:12px 20px;border-radius:100px;font-weight:700;font-size:13px;margin-top:16px}
-.btn2{background:rgba(255,255,255,.85);border:1px solid #fff;padding:12px 20px;border-radius:100px;font-weight:700;font-size:13px;margin-top:16px}
+.btn{background:linear-gradient(90deg,#C8A252,#E6C78B,#F7E7CE);color:#080B16;padding:14px 26px;border-radius:100px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(212,175,55,.28);margin-top:16px}
+.btn-dark{background:linear-gradient(135deg,#131B36,#1E2952);border:1px solid rgba(230,199,139,.55);color:#F7E7CE;padding:12px 20px;border-radius:100px;font-weight:800;font-size:13px;box-shadow:0 10px 24px rgba(8,11,22,.6);margin-top:16px}
+.btn2{background:rgba(19,27,54,.92);border:1px solid rgba(230,199,139,.3);color:#F7E7CE;padding:12px 20px;border-radius:100px;font-weight:700;font-size:13px;margin-top:16px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .tpl-bar{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px}
-.tpl{flex:0 0 170px;border:2px solid transparent;border-radius:18px;padding:12px;background:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.tpl.on{border-color:#FF2E8A;box-shadow:0 0 0 3px rgba(255,46,138,.18)}
-.tpl b{font-size:13px}.tpl p{font-size:11.5px;color:#6B2A50;margin-top:3px;line-height:1.5}
+.tpl{flex:0 0 170px;border:2px solid rgba(230,199,139,.18);border-radius:18px;padding:12px;background:#111830;color:#F7E7CE;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(4,7,18,.5)}
+.tpl.on{border-color:#E6C78B;box-shadow:0 0 0 3px rgba(230,199,139,.24)}
+.tpl b{font-size:13px;color:#F7E7CE}.tpl p{font-size:11.5px;color:#A7B1C8;margin-top:3px;line-height:1.5}
 .tpl-mini{height:42px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;font-weight:700}
 .dot{width:100%;height:6px;border-radius:100px;margin-top:8px}
-.preview{background:#fff;border-radius:20px;padding:28px;min-height:460px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.preview{background:var(--tpl-bg,#fff);color:var(--tpl-fg,#0F172A);border-top:6px solid var(--tpl-accent,#C8A252);border-radius:20px;padding:28px;min-height:460px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .preview h3{font-family:'Cinzel',serif;font-size:26px;letter-spacing:1px}
-.preview .role{color:#FF2E8A;font-weight:800;font-size:13px;letter-spacing:1px;margin:4px 0 14px}
-.preview h4{font-size:12px;letter-spacing:2px;color:#9B1A6B;margin:16px 0 6px;border-bottom:1px solid #eee;padding-bottom:4px}
+.preview .role{color:var(--tpl-accent,#9A7B2C);font-weight:800;font-size:13px;letter-spacing:1px;margin:4px 0 14px}
+.preview h4{font-size:12px;letter-spacing:2px;color:var(--tpl-accent,#B45309);margin:16px 0 6px;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:4px}
 .preview p,.preview li{font-size:13.5px;line-height:1.65}
-.preview ul{padding-left:18px}.mut{color:#6B2A50;font-size:13px}
+.preview ul{padding-left:18px}.mut{color:var(--tpl-mut,#475569);font-size:13px}
 .preview.t2{border-top:8px solid #7A3AFF}.preview.t3{background:#2A1630;color:#fff}.preview.t3 .mut{color:#E6C6FF}.preview.t3 .role{color:#FF8AB8}.preview.t3 h4{color:#FFB0D1;border-color:rgba(255,255,255,.2)}
 .preview.t4{border-left:8px solid #111}.preview.t4 h4{color:#111}.preview.t5{background:#FFF5F8}.preview.t5 h4{color:#FF2E8A}
 .preview.t6{border-top:8px solid #2563EB}.preview.t6 h4{color:#2563EB}.preview.t6 .role{color:#2563EB}
@@ -60,106 +68,342 @@ textarea{min-height:84px;resize:vertical}
 .preview.t9{background:#F5F0FF}.preview.t9 h4{color:#7C3AED}.preview.t9 .role{color:#7C3AED}
 .preview.t10{background:#FFFBEB;border:1px solid #F59E0B}.preview.t10 h4{color:#B45309}.preview.t10 .role{color:#B45309}
 .scorebox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.big{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;background:conic-gradient(#FF2E8A 0%,#8A3AFF 72%,#eee 72%)}
-.big span{background:#fff;color:#2A1630;width:82px;height:82px;border-radius:50%;display:grid;place-items:center}
-.tag{display:inline-block;background:#FFF0F7;border:1px solid #FFD1E6;color:#9B1A6B;padding:6px 11px;border-radius:100px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
-.feed{border-left:4px solid #FF2E8A;background:rgba(255,255,255,.6);padding:12px 14px;border-radius:0 14px 14px 0;margin-top:10px;font-size:13.5px;line-height:1.6}
-.feed.good{border-color:#22C55E}.feed.bad{border-color:#FF2E8A}
-.saved{border:1px solid #fff;background:rgba(255,255,255,.6);border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.note{margin-top:14px;background:#FFF8E6;border:1px solid #FFE9A8;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.6}
-.stat{background:rgba(255,255,255,.6);border-radius:18px;padding:16px}
-.chatbox{height:300px;overflow-y:auto;background:rgba(255,255,255,.6);border-radius:16px;padding:14px}
+.big{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#080B16;background:conic-gradient(#E6C78B 0%,#C8A252 72%,rgba(165,180,235,.15) 72%)}
+.big span{background:#0D1326;color:#F7E7CE;width:82px;height:82px;border-radius:50%;display:grid;place-items:center}
+.tag{display:inline-block;background:rgba(230,199,139,.14);border:1px solid rgba(230,199,139,.38);color:#9A7B2C;padding:6px 11px;border-radius:100px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
+.feed{border-left:4px solid #E6C78B;background:rgba(18,25,49,.88);color:#E2E8F0;padding:12px 14px;border-radius:0 14px 14px 0;margin-top:10px;font-size:13.5px;line-height:1.6}
+.feed.good{border-color:#22C55E}.feed.bad{border-color:#E6C78B}
+.saved{border:1px solid rgba(230,199,139,.24);background:rgba(18,25,49,.88);border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.note{margin-top:14px;background:rgba(230,199,139,.1);border:1px solid rgba(230,199,139,.32);color:#F7E7CE;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.6}
+.stat{background:linear-gradient(135deg,rgba(19,27,54,.92),rgba(13,18,36,.95));border:1px solid rgba(230,199,139,.24);border-radius:18px;padding:16px}
+.stat b{color:#E6C78B}
+.chatbox{height:300px;overflow-y:auto;background:#0C1124;border:1px solid rgba(230,199,139,.22);border-radius:16px;padding:14px}
 .msg{padding:10px 12px;border-radius:14px;margin-bottom:10px;font-size:13.5px;line-height:1.6;max-width:88%}
-.msg.ai{background:#fff;border:1px solid #eee}
-.msg.me{background:#2A1630;color:#fff;margin-left:auto}
-.chip{background:#fff;border:1px solid #FFD1E6;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
-.modal{position:fixed;inset:0;background:rgba(42,22,48,.55);backdrop-filter:blur(6px);display:none;place-items:center;z-index:300;padding:20px}
+.msg.ai{background:#151E3B;border:1px solid rgba(230,199,139,.24);color:#F7E7CE}
+.msg.me{background:linear-gradient(90deg,#C8A252,#E6C78B);color:#080B16;font-weight:600;margin-left:auto}
+.chip{background:#151E3B;border:1px solid rgba(230,199,139,.32);color:#E6C78B;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
+.modal{position:fixed;inset:0;background:rgba(4,7,18,.8);backdrop-filter:blur(6px);display:none;place-items:center;z-index:300;padding:20px}
 .modal.show{display:grid}
-.modal-box{background:#fff;border-radius:28px;padding:28px;width:100%;max-width:400px;text-align:center}
-.modal-box h2{font-family:'Cinzel',serif;font-size:22px}
-.modal-box p{font-size:13px;color:#6B2A50;margin:8px 0;line-height:1.6}
+.modal-box{background:linear-gradient(145deg,#111830,#090D1A);border:1px solid rgba(230,199,139,.35);border-radius:28px;padding:28px;width:100%;max-width:400px;text-align:center;color:#F7E7CE}
+.modal-box h2{font-family:'Cinzel',serif;font-size:22px;color:#F7E7CE}
+.modal-box p{font-size:13px;color:#A7B1C8;margin:8px 0;line-height:1.6}
 .modal-box input{margin-top:10px}
-@media print{body{background:#fff}.top,.no-print,.modal,.tpl-wrap,.side,.overlay,.quote{display:none!important}.wrap{max-width:100%;padding:0}.glass{box-shadow:none;border:0}.preview{box-shadow:none}}
+.portal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+@media(max-width:760px){.portal-grid{grid-template-columns:1fr}}
+.portal-card{position:relative;overflow:hidden;text-align:left;background:linear-gradient(145deg,rgba(19,27,54,.92),rgba(10,14,28,.96));border:1px solid rgba(230,199,139,.26);border-radius:24px;padding:22px 24px;color:#F7E7CE;box-shadow:0 16px 36px rgba(4,7,18,.65),inset 0 1px 0 rgba(165,180,235,.14);transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,border-color .32s ease}
+.portal-card::before{content:'';position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(105deg,transparent,rgba(230,199,139,.18),transparent);transform:skewX(-18deg);transition:left .65s ease}
+.portal-card:hover{transform:translateY(-8px) scale(1.015);border-color:#E6C78B;box-shadow:0 24px 52px rgba(4,7,18,.88),0 0 28px rgba(230,199,139,.28)}
+.portal-card:hover::before{left:140%}
+.portal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.portal-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(230,199,139,.12);border:1px solid rgba(230,199,139,.32);transition:transform .3s ease,background .3s ease}
+.portal-card:hover .portal-icon{transform:scale(1.12) rotate(-4deg);background:rgba(230,199,139,.22)}
+.portal-arrow{font-size:12px;font-weight:800;letter-spacing:1px;color:#E6C78B;transition:transform .3s ease}
+.portal-card:hover .portal-arrow{transform:translateX(6px)}
+.portal-card h3{font-family:'Cinzel',serif;font-size:18px;color:#F7E7CE;margin-bottom:6px}
+.portal-card p{font-size:13px;color:#A7B1C8;line-height:1.55}
+.price-card{background:linear-gradient(145deg,rgba(19,27,54,.92),rgba(10,14,28,.96));border:1px solid rgba(230,199,139,.28);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.price-card.featured{border-color:#E6C78B;box-shadow:0 0 32px rgba(230,199,139,.2)}
+.price-tag{font-family:'Cinzel',serif;font-size:28px;color:#E6C78B;margin:10px 0}
+.tpl-select-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}
+.tpl-select-grid .tpl{flex:unset;width:100%;transition:transform .2s ease,border-color .2s ease}
+.tpl-select-grid .tpl:hover{transform:translateY(-4px);border-color:#E6C78B}
+.ai-tpl-box{margin-top:16px;background:linear-gradient(135deg,rgba(20,28,54,.92),rgba(13,18,36,.96));border:1px solid rgba(230,199,139,.35);border-radius:20px;padding:18px 20px}
+.ed-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(145deg,rgba(17,24,46,.92),rgba(9,13,26,.96));border:1px solid rgba(230,199,139,.26);border-radius:20px;padding:12px 18px;margin-bottom:16px}
+.active-badge{background:rgba(230,199,139,.12);border:1px solid rgba(230,199,139,.4);color:#E6C78B;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:800}
+.ed-layout{display:grid;grid-template-columns:1.05fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:980px){.ed-layout{grid-template-columns:1fr}}
+.step-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.step-tab{background:rgba(19,27,54,.85);border:1px solid rgba(230,199,139,.22);color:#A7B1C8;padding:9px 10px;border-radius:12px;font-size:12px;font-weight:700;text-align:center}
+.step-tab.on{background:linear-gradient(90deg,#C8A252,#E6C78B);color:#080B16;border-color:#E6C78B;font-weight:800}
+.ed-pane{display:none}.ed-pane.on{display:block}
+.portrait-box{background:linear-gradient(145deg,rgba(19,27,54,.85),rgba(11,15,30,.95));border:1px solid rgba(230,199,139,.3);border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(230,199,139,.12)}
+.portrait-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.portrait-thumb{width:42px;height:42px;border-radius:50%;border:2px solid #E6C78B;background:#0B1124;display:grid;place-items:center;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(230,199,139,.25)}
+.portrait-thumb img{width:100%;height:100%;object-fit:cover}
+.ico{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rep-item{background:rgba(13,18,36,.85);border:1px solid rgba(230,199,139,.22);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rep-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#E6C78B}
+.rep-del{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3);padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.skill-bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.skill-pick{background:rgba(19,27,54,.9);border:1px solid rgba(230,199,139,.28);color:#F7E7CE;padding:6px 12px;border-radius:100px;font-size:12px;font-weight:700;transition:all .18s ease}
+.skill-pick:hover,.skill-pick.added{background:linear-gradient(90deg,#C8A252,#E6C78B);color:#080B16;border-color:#E6C78B}
+.score-card{background:linear-gradient(145deg,rgba(19,27,54,.95),rgba(10,14,28,.98));border:1px solid rgba(230,199,139,.35);border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 24px rgba(230,199,139,.1)}
+.upload-drop{border:2px dashed rgba(230,199,139,.42);border-radius:20px;padding:22px 16px;text-align:center;background:linear-gradient(145deg,rgba(19,27,54,.7),rgba(10,14,28,.9));cursor:pointer;transition:all .25s ease;margin-top:8px}
+.upload-drop:hover{border-color:#E6C78B;background:rgba(230,199,139,.08);transform:translateY(-2px)}
+.bar-chart{margin-top:16px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;font-size:12px;color:#E2E8F0}
+.bar-track{height:10px;border-radius:100px;background:rgba(165,180,235,.14);overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#C8A252,#E6C78B,#F7E7CE);transition:width .5s ease}
+.flow-chart{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:16px;padding:14px;border-radius:16px;background:rgba(11,16,33,.85);border:1px solid rgba(230,199,139,.22)}
+.flow-node{flex:1;min-width:95px;text-align:center;padding:8px 6px;border-radius:12px;background:rgba(19,27,54,.9);border:1px solid rgba(230,199,139,.22);font-size:11.5px;font-weight:700;color:#A7B1C8}
+.flow-node.ok{border-color:#22C55E;color:#86EFAC;background:rgba(34,197,94,.12)}
+.flow-arrow{color:#E6C78B;font-weight:800;font-size:14px}
+.canvas-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(145deg,rgba(17,24,46,.92),rgba(9,13,26,.96));border:1px solid rgba(230,199,139,.26);border-radius:18px;padding:10px 16px;margin-bottom:14px}
+.ctrl-grp{display:flex;align-items:center;gap:6px;background:#0B1021;border:1px solid rgba(230,199,139,.22);border-radius:100px;padding:4px 8px;font-size:12px;color:#F7E7CE}
+.ctrl-btn{background:transparent;color:#A7B1C8;padding:4px 9px;border-radius:100px;font-size:12px;font-weight:700}
+.ctrl-btn.on,.ctrl-btn:hover{background:linear-gradient(90deg,#C8A252,#E6C78B);color:#080B16}
+.a4-wrap{overflow:auto;display:flex;justify-content:center;padding:4px 0}
+.a4-sheet{width:794px;min-height:1123px;transform-origin:top center;display:grid;grid-template-columns:250px 1fr;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.65);background:var(--tpl-bg,#FFFFFF);color:var(--tpl-fg,#0F172A)}
+.a4-side{background:#0B1124;color:#F7E7CE;padding:28px 22px;border-right:3px solid var(--tpl-accent,#E6C78B)}
+.a4-side h3{font-family:'Cinzel',serif;font-size:22px;line-height:1.15;color:#FFFFFF;word-break:break-word}
+.a4-side .role{color:var(--tpl-accent,#E6C78B);font-weight:800;font-size:12px;letter-spacing:.8px;margin:6px 0 16px}
+.a4-side h4{font-size:11px;letter-spacing:2px;color:var(--tpl-accent,#E6C78B);margin:18px 0 8px;border-bottom:1px solid rgba(230,199,139,.25);padding-bottom:4px}
+.a4-side p{font-size:12.5px;line-height:1.6;color:#CBD5E1;word-break:break-word}
+.a4-main{padding:30px 28px}
+.a4-main h4{font-size:12px;letter-spacing:2px;color:var(--tpl-accent,#9A7B2C);margin:16px 0 8px;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:4px}
+.a4-main p,.a4-main li{font-size:13.5px;line-height:1.65}
+.a4-main ul{padding-left:18px}
+.a4-empty{border:1px dashed rgba(148,163,184,.45);border-radius:14px;padding:24px;text-align:center;margin-top:20px;color:#64748B}
+.a4-photo{width:96px;height:96px;overflow:hidden;margin:0 auto 16px;border:2px solid var(--tpl-accent,#E6C78B);background:#121931}
+.a4-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media print{body{background:#fff}.top,.no-print,.modal,.tpl-wrap,.side,.overlay,.quote,.ed-bar,.canvas-head,.ed-layout>.glass{display:none!important}.ed-layout{display:block}.a4-wrap{overflow:visible;padding:0}.a4-sheet{transform:none!important;box-shadow:none!important;width:100%!important;border-radius:0}.wrap{max-width:100%;padding:0}}
 </style>
 </head>
 <body>
-
-<div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
-<div class="side" id="sideMenu">
-<h3>CAREERCRAFT <span style="color:#FF2E8A">AI</span></h3><p class="small">All features in one dashboard</p>
-<hr style="margin:12px 0;border:0;border-top:1px solid #eee">
-<button onclick="menuGo('builder')">✦ Resume Builder</button>
-<button onclick="menuGo('analyzer')">📊 Resume Analyzer</button>
-<button onclick="menuGo('saved')">💾 Saved Resumes</button>
-<button onclick="menuGo('sample')">👁️ Sample Resume</button>
-<button onclick="menuGo('ai')">🤖 AI Assistant</button>
-<button onclick="menuGo('about')">ℹ️ About CareerCraft</button>
-<button onclick="menuGo('refer')">🎁 Refer & Earn</button>
-<button onclick="menuGo('help')">❓ Help & FAQ</button>
-<button onclick="toggleMenu(false)">✖ Close Menu</button>
-</div>
+<div class="bg"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <div class="top">
-<div style="display:flex;gap:10px;align-items:center">
-<button class="pill" style="font-size:16px" onclick="toggleMenu(true)">☰ Menu</button>
-<div class="logo">CAREERCRAFT <span>AI</span></div>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<select id="langSel" onchange="changeLang(this.value)" style="width:auto;padding:9px 12px;border-radius:100px;font-weight:700">
-<option value="en">🌍 English</option><option value="te">తెలుగు Telugu</option><option value="hi">हिन्दी Hindi</option>
-</select>
-<button class="pill" onclick="location.href='index.html'">← Home</button>
+<div class="logo" onclick="goTab('home')" style="cursor:pointer;display:flex;align-items:center;gap:12px">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CareerCraft AI Logo">
+<defs>
+<linearGradient id="ccGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#FFF3D6"/>
+<stop offset="45%" stop-color="#E6C78B"/>
+<stop offset="100%" stop-color="#B8860B"/>
+</linearGradient>
+<linearGradient id="ccObs" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#161F3D"/>
+<stop offset="100%" stop-color="#070A14"/>
+</linearGradient>
+</defs>
+<polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="url(#ccObs)" stroke="url(#ccGold)" stroke-width="2"/>
+<polygon points="24,7 38,15 38,33 24,41 10,33 10,15" fill="none" stroke="rgba(230,199,139,0.28)" stroke-width="1"/>
+<path d="M29 17.5C27.5 16 25.4 15.2 23 15.2C18.2 15.2 14.5 19.1 14.5 24C14.5 28.9 18.2 32.8 23 32.8C25.5 32.8 27.6 31.9 29.1 30.3" stroke="url(#ccGold)" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M28 19L30.2 22.8L34 24L30.2 25.2L28 29L25.8 25.2L22 24L25.8 22.8L28 19Z" fill="url(#ccGold)"/>
+</svg>
+<span>CAREERCRAFT <span style="font-size:22px">AI</span></span>
 </div>
 </div>
 
 <div class="wrap">
-<div id="builder" class="page show">
+<div id="home" class="page show">
 <div class="glass">
-<h1 id="t_welcome">Welcome back,<br><i>Let's forge your future.</i></h1>
-<p class="small" style="margin-top:8px" id="t_sub">Build, analyze and download your resume — all in one place.</p>
-<div class="quote">
-<span>✦ TODAY'S MOTIVATION</span>
-<b id="quoteText">“Your resume is not just a paper. It is the story of your hard work.”</b>
-<p>— CareerCraft AI</p>
+<h1>Welcome to CareerCraft,<br><i>Choose Your Portal.</i></h1>
+<p class="small" style="margin-top:8px">Access every tool from one Midnight Obsidian &amp; Champagne Gold command center.</p>
+<div class="portal-grid">
+<button class="portal-card" onclick="goTab('templates')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 14l2 2 4-4"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>AI Resume Builder</h3>
+<p>Choose from 28+ templates or generate one with AI, then build your resume.</p>
+</button>
+<button class="portal-card" onclick="goTab('analyzer')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume Analyzer</h3>
+<p>Check your real-time ATS score and get actionable feedback on skills and impact.</p>
+</button>
+<button class="portal-card" onclick="goTab('sample')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume Sample</h3>
+<p>Explore a recruiter-ready student resume example and load it into the builder.</p>
+</button>
+<button class="portal-card" onclick="goTab('ai')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume AI Assistant</h3>
+<p>Get instant help with summaries, project explanations, skills, and interview prep.</p>
+</button>
+<button class="portal-card" onclick="goTab('about')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 11v5M12 8h.01"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>About CareerCraft</h3>
+<p>Learn how CareerCraft AI empowers students and freshers to launch their careers.</p>
+</button>
+<button class="portal-card" onclick="goTab('help')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Website Guide &amp; Help</h3>
+<p>Step-by-step guide to templates, AI Resume Builder, ATS Analyzer, and PDF export.</p>
+</button>
 </div>
-<div class="grid g3" style="margin-top:16px">
-<div class="stat"><b style="font-size:28px" id="statSaved">0</b><p class="small">Saved Resumes</p></div>
-<div class="stat"><b style="font-size:28px" id="statScore">0/100</b><p class="small">Last ATS Score — Analyze to calculate</p></div>
-<div class="stat"><b style="font-size:28px">10</b><p class="small">Premium Templates</p></div>
 </div>
 </div>
 
-<div class="glass tpl-wrap" style="margin-top:16px">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 id="t_choose">Choose Your Template</h2><span class="small">Scroll → Click any template to preview instantly</span></div>
-<div class="tpl-bar" id="tplGrid" style="margin-top:12px"></div>
+<div id="templates" class="page">
+<div class="glass">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><h1>Select a Template,<br><i>Or Generate One with AI.</i></h1><p class="small" style="margin-top:6px">Pick any of our 28+ curated templates to launch the AI Resume Builder.</p></div>
+<button class="btn2" style="margin:0" onclick="goTab('home')">← Back to Portals</button>
+</div>
+<div class="ai-tpl-box">
+<span style="font-size:11px;letter-spacing:2px;font-weight:800;color:#E6C78B">✨ CUSTOM AI TEMPLATE BUILDER (API READY)</span>
+<p class="small" style="margin-top:4px">Pick your own color palette, design style, and resume type so AI generates the exact template you want.</p>
+<div class="grid g3" style="margin-top:12px">
+<div><label style="margin:0 0 6px">Resume Type / Role</label><input id="aiTplType" placeholder="e.g. Software Engineer, Doctor, Civil Engineer"></div>
+<div><label style="margin:0 0 6px">Design Layout Style</label><select id="aiTplDesign"><option>Modern Two-Column</option><option>Executive Minimal</option><option>Creative Portfolio</option><option>ATS Classic</option><option>Dark Luxury</option></select></div>
+<div><label style="margin:0 0 6px">Custom Color Palette</label>
+<div style="display:flex;gap:8px;align-items:center;background:#121931;border:1px solid rgba(230,199,139,.26);border-radius:14px;padding:6px 10px">
+<span class="small">Accent</span><input type="color" id="aiColAccent" value="#E6C78B" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+<span class="small">BG</span><input type="color" id="aiColBg" value="#FFFFFF" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+<span class="small">Text</span><input type="color" id="aiColFg" value="#0F172A" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+</div>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<input id="aiTplPrompt" style="flex:1;min-width:220px" placeholder="Extra design notes for AI (e.g. bold headings, clean spacing, executive vibe)...">
+<button class="btn" style="margin:0" onclick="generateAITemplate()">✨ Generate Custom AI Template</button>
+</div>
+<p class="small" id="aiTplMsg" style="margin-top:8px;color:#E6C78B"></p>
+</div>
+<div class="tpl-select-grid" id="tplFullGrid"></div>
+</div>
 </div>
 
-<div class="grid g2" style="margin-top:16px">
+<div id="builder" class="page">
+<div class="ed-bar">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button class="btn2" style="margin:0" onclick="goTab('templates')"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Change / Generate Template</button>
+<span class="active-badge" id="activeTplBadge">Active: #1 Dreamy Glass</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button class="btn2" style="margin:0" onclick="fillSampleInEditor()"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Fill Sample Data</button>
+<button class="btn" style="margin:0" onclick="askLoginForPDF()"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Download Resume PDF</button>
+</div>
+</div>
+
+<div class="ed-layout">
 <div class="glass">
-<h2>✦ Build Your Resume</h2><p class="small">Fill your details. Need an idea? Open Menu → Sample Resume.</p>
-<label>Full Name *</label><input id="fName" placeholder="Your Full Name">
-<label>Role / Target Job *</label><input id="fRole" placeholder="e.g. CSE Student | Aspiring Software Developer">
-<label>Email • Phone • City</label><input id="fContact" placeholder="e.g. you@gmail.com • 98XXX XXXXX • Hyderabad">
-<label>Professional Summary</label><textarea id="fSummary" placeholder="Write 2-3 lines about yourself..."></textarea>
-<label>Education</label><textarea id="fEdu" placeholder="e.g. B.Tech, CSE — College Name (2024 - 2028)"></textarea>
-<label>Skills (separated by comma)</label><input id="fSkills" placeholder="e.g. HTML, CSS, JavaScript, Python">
-<label>Projects</label><textarea id="fProj" placeholder="e.g. Project Name — What did you build?"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<span class="small" style="font-weight:700;color:#E6C78B">✦ Quick Template Switch:</span>
+<select id="quickTplSel" onchange="setTpl(+this.value)" style="flex:1;min-width:180px;padding:9px 12px"></select>
+</div>
+
+<div class="step-tabs">
+<button class="step-tab on" onclick="setEdStep(1,this)">1. Personal</button>
+<button class="step-tab" onclick="setEdStep(2,this)">2. Summary</button>
+<button class="step-tab" onclick="setEdStep(3,this)">3. Education</button>
+<button class="step-tab" onclick="setEdStep(4,this)">4. Skills</button>
+<button class="step-tab" onclick="setEdStep(5,this)">5. Projects</button>
+<button class="step-tab" onclick="setEdStep(6,this)">6. Experience</button>
+</div>
+
+<div id="edStep1" class="ed-pane on">
+<div class="portrait-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<div class="portrait-thumb" id="portraitThumb"><svg class="ico" style="margin:0;width:20px;height:20px;color:#E6C78B" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+<div><div style="font-size:12.5px;font-weight:800;color:#F7E7CE">Profile Portrait (High-DPI)</div><div style="font-size:11px;color:#A7B1C8">Crisp studio framing on your A4 resume</div></div>
+</div>
+<label style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="showPhoto" checked onchange="buildPreview()" style="width:auto"> Show on Resume</label>
+</div>
+<div class="portrait-row">
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+<button class="btn2" style="margin:0;padding:8px 14px" onclick="document.getElementById('photoInput').click()"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>Upload Photo</button>
+<button class="btn2" style="margin:0;padding:8px 12px" onclick="removePhoto()">Remove</button>
+<select id="photoShape" onchange="buildPreview()" style="width:auto;padding:8px 12px"><option value="50%">Circle</option><option value="16px">Rounded</option><option value="4px">Square</option></select>
+<span class="small" style="margin-left:auto">Zoom:</span>
+<input type="range" id="photoZoom" min="100" max="200" value="100" oninput="buildPreview()" style="width:90px;padding:0">
+</div>
+</div>
+<div class="grid g2">
+<div><label>Full Name *</label><input id="fName" oninput="buildPreview()" placeholder="e.g. Aarav Sharma"></div>
+<div><label>Target Role / Headline *</label><input id="fRole" oninput="buildPreview()" placeholder="e.g. Senior Full-Stack &amp; AI Engineer"></div>
+<div><label>Email Address</label><input id="fEmail" oninput="buildPreview()" placeholder="aarav@domain.com"></div>
+<div><label>Phone Number</label><input id="fPhone" oninput="buildPreview()" placeholder="+91 98765 43210"></div>
+<div><label>Location</label><input id="fLoc" oninput="buildPreview()" placeholder="Hyderabad, India"></div>
+<div><label>LinkedIn / Portfolio URL</label><input id="fLink" oninput="buildPreview()" placeholder="linkedin.com/in/aaravsharma"></div>
+</div>
+</div>
+
+<div id="edStep2" class="ed-pane">
+<label>Professional Summary</label><textarea id="fSummary" oninput="buildPreview()" placeholder="Write 2-3 lines about yourself..."></textarea>
 <label>Target Job Description (Optional)</label><textarea id="fJD" placeholder="Paste job description here. AI will suggest matching keywords."></textarea>
-<div class="btns"><button class="btn" onclick="aiImprove()">✨ AI Improve My Resume</button><button class="btn2" onclick="buildPreview()">Refresh Preview</button></div>
+<div class="btns"><button class="btn" onclick="buildFullResumeWithAI()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>AI Summarize &amp; Build</button><button class="btn-dark" onclick="aiImprove()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>AI Polish</button></div>
 <p class="small" id="aiMsg" style="margin-top:10px"></p>
 </div>
-<div><div class="glass"><h2>Live Preview</h2><p class="small">This is how your resume will look.</p>
-<div id="preview" class="preview" style="margin-top:14px"></div>
-<div class="btns no-print"><button class="btn" onclick="saveResume()">💾 Save Resume</button><button class="btn-dark" onclick="askLoginForPDF()">⬇ Download PDF</button><button class="btn2" onclick="analyzeFromBuilder()">📊 Check ATS Score</button></div>
-<p class="small" id="saveMsg" style="margin-top:10px"></p></div></div>
-</div></div>
+
+<div id="edStep3" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Education Entries</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addEdu()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Education</button>
+</div>
+<div id="eduList"></div>
+</div>
+
+<div id="edStep4" class="ed-pane">
+<label>1. Select Your Domain / Sector</label>
+<select id="skillDomain" onchange="renderSkillBank()">
+<option value="tech">Tech &amp; Software Engineering</option>
+<option value="medical">Healthcare &amp; Medicine (Doctor / Nurse / Pharma)</option>
+<option value="civil">Civil &amp; Construction Engineering</option>
+<option value="mechelec">Mechanical &amp; Electrical Engineering</option>
+<option value="finance">Business, Finance &amp; Accounting</option>
+<option value="design">Design, Creative &amp; Media</option>
+<option value="marketing">Marketing, Sales &amp; HR</option>
+<option value="lawedu">Law, Education &amp; Hospitality</option>
+</select>
+<label>2. Your Selected Skills (separated by comma)</label><textarea id="fSkills" oninput="buildPreview();renderSkillBank()" style="min-height:84px" placeholder="Click skills below or type your own..."></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px">
+<span style="font-size:12px;font-weight:800;color:#E6C78B">Click to Add Domain Skills:</span>
+<button class="btn-dark" style="margin:0;padding:7px 14px" onclick="aiSuggestSkills()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>AI Suggest Skills for Role</button>
+</div>
+<div class="skill-bank" id="skillBank"></div>
+<p class="small" id="skillAiMsg" style="margin-top:8px;color:#E6C78B"></p>
+</div>
+
+<div id="edStep5" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Projects</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addProj()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Project</button>
+</div>
+<div id="projList"></div>
+</div>
+
+<div id="edStep6" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Experience / Internships</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addExp()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Experience</button>
+</div>
+<div id="expList"></div>
+</div>
+
+<div class="btns no-print" style="margin-top:18px;border-top:1px solid rgba(230,199,139,.18);padding-top:12px">
+<button class="btn" style="margin:0" onclick="saveResume()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save Resume</button>
+<button class="btn2" style="margin:0" onclick="analyzeFromBuilder()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>Check ATS Score</button>
+<button class="btn2" style="margin:0" onclick="buildPreview()"><svg class="ico" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/></svg>Refresh</button>
+</div>
+<p class="small" id="saveMsg" style="margin-top:10px"></p>
+</div>
+
+<div>
+<div class="canvas-head">
+<span class="small" style="font-weight:700;color:#F7E7CE">📄 Live A4 Sheet (794 × 1123 px)</span>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<div class="ctrl-grp"><button class="ctrl-btn" onclick="adjFont(-1)">A-</button><span id="fontPct">100%</span><button class="ctrl-btn" onclick="adjFont(1)">A+</button></div>
+<div class="ctrl-grp">
+<button class="ctrl-btn" onclick="setZoom(0.68,this)">68%</button>
+<button class="ctrl-btn on" onclick="setZoom(0.82,this)">82%</button>
+<button class="ctrl-btn" onclick="setZoom(1,this)">100%</button>
+</div>
+</div>
+</div>
+<div class="a4-wrap">
+<div id="preview" class="a4-sheet"></div>
+</div>
+</div>
+</div>
+</div>
 
 <div id="analyzer" class="page"><div class="grid g2">
-<div class="glass"><h2>📊 Resume Analyzer</h2><p class="small">AI checks content, skills, format and completeness. Score is calculated from YOUR resume only — not fixed.</p>
-<label>Upload Existing Resume (PDF / DOC)</label><input type="file" id="fileUp" onchange="fileName(this)">
-<p class="small" id="fileMsg">No file selected yet.</p>
-<label>Or Paste Your Resume Text Here</label><textarea id="anaText" style="min-height:180px" placeholder="Paste your resume text here..."></textarea>
-<label>Target Job Role</label><select id="anaRole"><option>Software Developer / Intern</option><option>Web Developer</option><option>Data Analyst</option><option>UI/UX Designer</option><option>General / Fresher</option></select>
+<div class="glass"><h2>📊 Resume Analyzer</h2><p class="small">AI checks content, skills, format and completeness. Score is calculated from YOUR resume only.</p>
+<label>Upload Existing Resume (PDF / DOC)</label>
+<input type="file" id="fileUp" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="fileName(this)">
+<div class="upload-drop" onclick="document.getElementById('fileUp').click()">
+<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#E6C78B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="margin:auto;display:block"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 14.5L12 12l2.5 2.5"/></svg>
+<div style="font-size:13.5px;font-weight:800;color:#F7E7CE;margin-top:8px">Click to Choose Resume File</div>
+<div class="small" id="fileMsg" style="margin-top:4px">Supports PDF, DOC, DOCX, TXT • Instant Scan</div>
+</div>
+<label>Or Paste Your Resume Text Here</label><textarea id="anaText" style="min-height:170px" placeholder="Paste your resume text here..."></textarea>
+<label>Target Job Role (Choose from 120+ roles or type your own)</label>
+<input id="anaRole" list="jobRolesList" placeholder="Type or select any job role (e.g. Full-Stack Developer, Data Scientist)...">
+<datalist id="jobRolesList"></datalist>
 <button class="btn" onclick="analyze()">✨ Analyze My Resume</button>
 <div class="note"><b>How score is calculated:</b> Starts from 0. +14 for each correct point — Email, Phone, Skills, Projects, Education, Action Words, Length. Total max 98. If you remove Skills, score will drop. Try it.</div></div>
 <div class="glass"><h2>Analysis Result</h2><p class="small">Feedback + Suggestions + ATS Score</p>
@@ -172,7 +416,7 @@ textarea{min-height:84px;resize:vertical}
 
 <div id="sample" class="page"><div class="grid g2">
 <div class="glass"><h2>👁️ Sample Resume</h2><p class="small">This is only a <b>sample</b> to give you an idea.</p>
-<div style="background:#FFF0F7;border:1px solid #FFD1E6;border-radius:18px;padding:16px;margin-top:14px"><p><b>Sample Student:</b> Priya Sharma</p><p class="small" style="margin-top:6px">Name in large letters • Summary starts with Built / Developed • Skills - only 6 • Projects - 2 • Education - College + Year</p></div>
+<div style="background:rgba(230,199,139,.1);border:1px solid rgba(230,199,139,.3);border-radius:18px;padding:16px;margin-top:14px"><p><b>Sample Student:</b> Priya Sharma</p><p class="small" style="margin-top:6px">Name in large letters • Summary starts with Built / Developed • Skills - only 6 • Projects - 2 • Education - College + Year</p></div>
 <div class="btns"><button class="btn" onclick="useSample()">✨ Use This Sample in Builder</button><button class="btn2" onclick="goTab('builder')">Go To Builder</button></div></div>
 <div class="glass"><h2>Sample Preview</h2><div class="preview t1" style="margin-top:14px"><h3>PRIYA SHARMA</h3><div class="role">CSE Student | Aspiring Software Developer</div><p class="mut">priya@gmail.com • Hyderabad</p><h4>SUMMARY</h4><p>Motivated CSE student with strong interest in web development. Built academic projects using HTML, CSS, JavaScript and Python.</p><h4>EDUCATION</h4><ul><li>B.Tech, Computer Science — Chaitanya Deemed to be University (2024 - 2028)</li><li>Intermediate — 92%</li></ul><h4>SKILLS</h4><div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">Figma</span></div><h4>PROJECTS</h4><ul><li>CareerCraft AI — AI-powered resume builder and analyzer.</li><li>Student Portfolio Website — Personal portfolio with glassmorphism design.</li></ul></div></div>
 </div></div>
@@ -193,23 +437,29 @@ textarea{min-height:84px;resize:vertical}
 
 <div id="about" class="page"><div class="glass"><h2>ℹ️ About CareerCraft AI</h2><p class="small" style="margin-top:10px">CareerCraft AI helps students create professional resumes with AI, analyze them, and improve ATS score.</p><p class="small" style="margin-top:10px"><b>Features:</b> AI Resume Builder • 10 Templates • AI Resume Analyzer • AI Assistant • Sample Resume • PDF Download • Multi-Language</p><button class="btn" onclick="goTab('builder')">Start Building →</button></div></div>
 
-<div id="refer" class="page"><div class="glass"><h2>🎁 Refer & Earn</h2><p class="small" style="margin-top:10px">Share CareerCraft with your friends.</p>
-<div style="background:#FFF0F7;border-radius:16px;padding:16px;margin-top:14px"><b>Your Refer Link:</b><p class="small" id="referLink">https://careercraft-ai.com/?ref=student</p></div>
-<div class="btns"><button class="btn" onclick="copyRefer()">📋 Copy Link</button><button class="btn2" onclick="shareRefer()">📤 Share on WhatsApp</button></div><p class="small" id="referMsg" style="margin-top:10px"></p></div></div>
-
-<div id="help" class="page"><div class="glass"><h2>❓ Help & FAQ</h2>
-<p style="margin-top:12px"><b>Q: ATS Score is 0? What to do?</b><br><span class="small">That means not analyzed yet. Add Email, Skills, Projects, Education. Then Analyze.</span></p>
-<p style="margin-top:12px"><b>Q: How to download PDF?</b><br><span class="small">Builder → Download PDF → Login once → Print → Save as PDF.</span></p>
-<button class="btn" onclick="goTab('ai')">Ask AI Assistant →</button></div></div>
+<div id="help" class="page"><div class="glass">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><h2>🧭 Website Guide &amp; Help</h2><p class="small">Everything you need to build, analyze, and export a recruiter-ready resume.</p></div>
+<button class="btn2" style="margin:0" onclick="goTab('home')">← Back to Portals</button>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="stat"><b>1. Choose or AI-Generate a Template</b><p class="small" style="margin-top:6px">Open <b>AI Resume Builder</b> to pick from 28+ templates or describe your own style in the AI Template Generator.</p></div>
+<div class="stat"><b>2. Build in 6 Guided Steps</b><p class="small" style="margin-top:6px">Fill Personal details (with High-DPI portrait), Summary, multiple Education entries, clickable Skills + AI Skill Suggestions, Projects, and Experience.</p></div>
+<div class="stat"><b>3. Direct PDF Download</b><p class="small" style="margin-top:6px">Watch your Live A4 Sheet update in real time, adjust font size or zoom, and click <b>Download Resume PDF</b> to save it directly to your device.</p></div>
+<div class="stat"><b>4. ATS Analyzer &amp; AI Assistant</b><p class="small" style="margin-top:6px">Check your resume against 120+ target job roles with visual ATS charts, or ask the AI Assistant for summary &amp; interview tips.</p></div>
+</div>
+<div class="btns"><button class="btn" onclick="goTab('templates')">Start Building →</button><button class="btn2" onclick="goTab('analyzer')">Open ATS Analyzer</button><button class="btn2" onclick="goTab('ai')">Ask AI Assistant</button></div>
+</div></div>
 
 </div>
 
-<div class="modal" id="loginModal"><div class="modal-box"><h2>Almost There!</h2><p>Login once to download your PDF.</p>
-<input id="popName" placeholder="Full Name"><input id="popEmail" placeholder="Email"><input type="password" id="popPass" placeholder="Password — Min 6 characters">
-<button class="btn" style="width:100%" onclick="doLoginAndDownload()">Login & Download PDF</button><button class="btn2" style="width:100%" onclick="closeModal()">Cancel</button><p id="popMsg" style="color:#FF2E8A;font-weight:700"></p></div></div>
+<div class="modal" id="loginModal"><div class="modal-box"><h2>Download Resume PDF</h2><p>Enter your name to save your resume directly as a PDF.</p>
+<input id="popName" placeholder="Your Full Name">
+<button class="btn" style="width:100%" onclick="doLoginAndDownload()">Download PDF Now</button><button class="btn2" style="width:100%" onclick="closeModal()">Cancel</button><p id="popMsg" style="color:#E6C78B;font-weight:700"></p></div></div>
 
 <script>
-let tpl=1;
+const AI_API_KEY = ""; // TODO: Add your AI API key here in the future
+let tpl=1, photoData="", fontScale=100, canvasZoom=0.82;
 let quotes=[
 ["Your resume is not just a paper. It is the story of your hard work.","CareerCraft AI"],
 ["Small steps every day will take you to a big job one day.","CareerCraft AI"],
@@ -218,58 +468,326 @@ let quotes=[
 ["Your dream job is waiting. Build a resume that speaks for you.","CareerCraft AI"]
 ];
 let q=quotes[Math.floor(Math.random()*quotes.length)];
-document.getElementById('quoteText').innerText='“'+q[0]+'”';
+if(document.getElementById('quoteText'))document.getElementById('quoteText').innerText='“'+q[0]+'”';
 let langs={
-en:{welcome:"Welcome back,",sub:"Build, analyze and download your resume — all in one place.",choose:"Choose Your Template"},
-te:{welcome:"తిరిగి స్వాగతం,",sub:"రెజ్యూమ్ తయారు చేసి, చెక్ చేసి, డౌన్‌లోడ్ చేసుకోండి.",choose:"మీ టెంప్లేట్ ఎంచుకోండి"},
-hi:{welcome:"फिर से स्वागत है,",sub:"अपना रिज्यूमे बनाएं, चेक करें और डाउनलोड करें.",choose:"अपना टेम्पलेट चुनें"}
+en:{welcome:"Welcome back,",sub:"Build, analyze and download your resume — all in one place.",choose:"Selected Template"},
+te:{welcome:"తిరిగి స్వాగతం,",sub:"రెజ్యూమ్ తయారు చేసి, చెక్ చేసి, డౌన్‌లోడ్ చేసుకోండి.",choose:"మీ టెంప్లేట్"},
+hi:{welcome:"फिर से स्वागत है,",sub:"अपना रिज्यूमे बनाएं, चेक करें और डाउनलोड करें.",choose:"आपका टेम्पलेट"}
 };
-function changeLang(l){let d=langs[l];document.getElementById('t_welcome').innerHTML=d.welcome+'<br><i>Let\'s forge your future.</i>';document.getElementById('t_sub').innerText=d.sub;document.getElementById('t_choose').innerText=d.choose;}
+function changeLang(l){let d=langs[l];let w=document.getElementById('t_welcome'),s=document.getElementById('t_sub'),c=document.getElementById('t_choose');if(w)w.innerHTML=d.welcome+'<br><i>Let\'s forge your future.</i>';if(s)s.innerText=d.sub;if(c)c.innerText=d.choose;}
 function toggleMenu(o){document.getElementById('sideMenu').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o);}
 function menuGo(id){toggleMenu(false);goTab(id);}
 function copyRefer(){navigator.clipboard.writeText(document.getElementById('referLink').innerText);document.getElementById('referMsg').innerText='✅ Link copied! Share it with friends.';}
-function shareRefer(){window.open('https://wa.me/?text='+encodeURIComponent('Try CareerCraft AI - Build your resume with AI! https://careercraft-ai.com/?ref=student'),' _blank');}
-let sampleData={name:"Priya Sharma",role:"CSE Student | Aspiring Software Developer",contact:"priya@gmail.com • Hyderabad",summary:"Motivated CSE student with strong interest in web development. Built academic projects using HTML, CSS, JavaScript and Python.",edu:"B.Tech, Computer Science — Chaitanya Deemed to be University (2024 - 2028)\nIntermediate — 92%",skills:"HTML, CSS, JavaScript, Python, Git, Figma",proj:"CareerCraft AI — AI-powered resume builder and analyzer.\nStudent Portfolio Website — Personal portfolio with glassmorphism design."};
+function shareRefer(){window.open('https://wa.me/?text='+encodeURIComponent('Try CareerCraft AI - Build your resume with AI! https://careercraft-ai.com/?ref=student'),'_blank');}
+let sampleData={name:"Aarav Sharma",role:"Senior Full-Stack & AI Engineer",email:"aarav@domain.com",phone:"+91 98765 43210",loc:"Hyderabad, India",link:"linkedin.com/in/aaravsharma",summary:"Results-driven Computer Science student and full-stack developer. Built scalable web applications using React, Node.js, Python, and AI integrations.",edu:"B.Tech, Computer Science — Chaitanya Deemed to be University (2024 - 2028)\nIntermediate — 94%",skills:"HTML, CSS, JavaScript, Python, React, Git, SQL, Figma",proj:"CareerCraft AI — AI-powered resume builder and ATS analyzer.\nStudent Portfolio — Responsive portfolio with Midnight Obsidian design.",exp:"Software Developer Intern @ TechNova — Built REST APIs and improved page load speed by 35%."};
 let templates=[
-{n:"Dreamy Glass",d:"Soft pink-purple, modern",c:"linear-gradient(90deg,#FF2E8A,#B48BFF)",mini:"background:linear-gradient(135deg,#FFE0EC,#E6C6FF);color:#2A1630",txt:"DREAMY"},
-{n:"Professional",d:"Clean, formal for HR",c:"#7A3AFF",mini:"background:#fff;border:1px solid #7A3AFF;color:#7A3AFF",txt:"PRO"},
-{n:"Dark Premium",d:"Bold, dark portfolio",c:"#2A1630",mini:"background:#2A1630;color:#fff",txt:"DARK"},
-{n:"Minimal White",d:"Simple, ATS friendly",c:"#111",mini:"background:#fff;border:1px solid #ddd;color:#111",txt:"MINIMAL"},
-{n:"Pastel Pink",d:"Soft pink, clean",c:"#FF8AB8",mini:"background:#FFF5F8;color:#FF2E8A",txt:"PASTEL"},
-{n:"Ocean Blue",d:"Confident, corporate",c:"#2563EB",mini:"background:#EFF6FF;color:#2563EB",txt:"OCEAN"},
-{n:"Mint Fresh",d:"Fresh green, calm",c:"#059669",mini:"background:#F0FDF4;color:#059669",txt:"MINT"},
-{n:"Sunset Orange",d:"Energetic, creative",c:"#EA580C",mini:"background:#FFF7ED;color:#EA580C",txt:"SUNSET"},
-{n:"Lavender",d:"Purple, elegant",c:"#7C3AED",mini:"background:#F5F0FF;color:#7C3AED",txt:"LAVENDER"},
-{n:"Royal Gold",d:"Premium, classic",c:"#F59E0B",mini:"background:#FFFBEB;color:#B45309",txt:"ROYAL"}];
-document.getElementById('tplGrid').innerHTML=templates.map((t,i)=>`<button class="tpl ${i==0?'on':''}" id="tpl${i+1}" onclick="setTpl(${i+1})"><div class="tpl-mini" style="${t.mini}">${t.txt}</div><b>${t.n}</b><p>${t.d}</p><div class="dot" style="background:${t.c}"></div></button>`).join('');
+{n:"Dreamy Glass",d:"Soft pink-purple, modern",c:"linear-gradient(90deg,#FF2E8A,#B48BFF)",mini:"background:linear-gradient(135deg,#FFE0EC,#E6C6FF);color:#2A1630",txt:"DREAMY",accent:"#FF2E8A"},
+{n:"Professional",d:"Clean, formal for HR",c:"#7A3AFF",mini:"background:#fff;border:1px solid #7A3AFF;color:#7A3AFF",txt:"PRO",accent:"#7A3AFF"},
+{n:"Dark Premium",d:"Bold, dark portfolio",c:"#2A1630",mini:"background:#2A1630;color:#fff",txt:"DARK",accent:"#FF8AB8",bg:"#2A1630",fg:"#FFFFFF",mut:"#E6C6FF"},
+{n:"Minimal White",d:"Simple, ATS friendly",c:"#111",mini:"background:#fff;border:1px solid #ddd;color:#111",txt:"MINIMAL",accent:"#111111"},
+{n:"Pastel Pink",d:"Soft pink, clean",c:"#FF8AB8",mini:"background:#FFF5F8;color:#FF2E8A",txt:"PASTEL",accent:"#FF2E8A",bg:"#FFF5F8"},
+{n:"Ocean Blue",d:"Confident, corporate",c:"#2563EB",mini:"background:#EFF6FF;color:#2563EB",txt:"OCEAN",accent:"#2563EB"},
+{n:"Mint Fresh",d:"Fresh green, calm",c:"#059669",mini:"background:#F0FDF4;color:#059669",txt:"MINT",accent:"#059669",bg:"#F0FDF4"},
+{n:"Sunset Orange",d:"Energetic, creative",c:"#EA580C",mini:"background:#FFF7ED;color:#EA580C",txt:"SUNSET",accent:"#EA580C"},
+{n:"Lavender",d:"Purple, elegant",c:"#7C3AED",mini:"background:#F5F0FF;color:#7C3AED",txt:"LAVENDER",accent:"#7C3AED",bg:"#F5F0FF"},
+{n:"Royal Gold",d:"Premium, classic",c:"#F59E0B",mini:"background:#FFFBEB;color:#B45309",txt:"ROYAL",accent:"#B45309",bg:"#FFFBEB"},
+{n:"Midnight Obsidian",d:"Deep obsidian & gold",c:"#E6C78B",mini:"background:#0B1124;border:1px solid #E6C78B;color:#F7E7CE",txt:"OBSIDIAN",accent:"#E6C78B",bg:"#0B1124",fg:"#F7E7CE",mut:"#A7B1C8"},
+{n:"Champagne Executive",d:"Luxury executive look",c:"#C8A252",mini:"background:#FAF6EE;color:#8A6B24",txt:"CHAMPAGNE",accent:"#9A7B2C",bg:"#FAF6EE"},
+{n:"Tech Slate",d:"Sharp developer layout",c:"#334155",mini:"background:#F1F5F9;color:#0F172A",txt:"SLATE",accent:"#334155"},
+{n:"Emerald Pro",d:"Balanced & crisp",c:"#10B981",mini:"background:#ECFDF5;color:#047857",txt:"EMERALD",accent:"#047857"},
+{n:"Crimson Edge",d:"Bold leadership style",c:"#DC2626",mini:"background:#FEF2F2;color:#B91C1C",txt:"CRIMSON",accent:"#B91C1C"},
+{n:"Arctic Cyan",d:"Cool modern tech",c:"#0891B2",mini:"background:#ECFEFF;color:#0E7490",txt:"ARCTIC",accent:"#0891B2"},
+{n:"Indigo Spark",d:"Clean startup vibe",c:"#4F46E5",mini:"background:#EEF2FF;color:#4338CA",txt:"INDIGO",accent:"#4F46E5"},
+{n:"Rose Quartz",d:"Warm, creative portfolio",c:"#E11D48",mini:"background:#FFF1F2;color:#BE123C",txt:"ROSE",accent:"#BE123C"},
+{n:"Amber Glow",d:"Warm & approachable",c:"#D97706",mini:"background:#FFFBEB;color:#B45309",txt:"AMBER",accent:"#D97706"},
+{n:"Nordic Frost",d:"Clean Scandinavian",c:"#0284C7",mini:"background:#F0F9FF;color:#0369A1",txt:"NORDIC",accent:"#0284C7"},
+{n:"Charcoal Noir",d:"Sleek dark contrast",c:"#38BDF8",mini:"background:#111827;color:#F9FAFB",txt:"NOIR",accent:"#38BDF8",bg:"#111827",fg:"#F9FAFB",mut:"#9CA3AF"},
+{n:"Teal Horizon",d:"Fresh product manager",c:"#0D9488",mini:"background:#F0FDFA;color:#0F766E",txt:"TEAL",accent:"#0D9488"},
+{n:"Violet Velvet",d:"Distinctive designer",c:"#9333EA",mini:"background:#FAF5FF;color:#7E22CE",txt:"VIOLET",accent:"#9333EA"},
+{n:"Bronze Classic",d:"Traditional academic",c:"#92400E",mini:"background:#FEF3C7;color:#78350F",txt:"BRONZE",accent:"#92400E"},
+{n:"Cobalt Grid",d:"Structured engineering",c:"#1D4ED8",mini:"background:#DBEAFE;color:#1E40AF",txt:"COBALT",accent:"#1D4ED8"},
+{n:"Sage Minimal",d:"Calm, ATS-optimized",c:"#4D7C0F",mini:"background:#F7FEE7;color:#3F6212",txt:"SAGE",accent:"#4D7C0F"},
+{n:"Plum Prestige",d:"Refined analytical",c:"#86198F",mini:"background:#FDF4FF;color:#701A75",txt:"PLUM",accent:"#86198F"},
+{n:"Silver Mono",d:"Ultra-clean monochrome",c:"#52525B",mini:"background:#FAFAFA;border:1px solid #D4D4D8;color:#27272A",txt:"MONO",accent:"#3F3F46"}
+];
+function renderTemplates(){
+let fullHtml=templates.map((t,i)=>`<button class="tpl ${i+1===tpl?'on':''}" onclick="selectTemplateAndBuild(${i+1})"><div class="tpl-mini" style="${t.mini}">${t.txt}</div><b>${t.n}</b><p>${t.d}</p><div class="dot" style="background:${t.c}"></div></button>`).join('');
+document.getElementById('tplFullGrid').innerHTML=fullHtml;
+let qSel=document.getElementById('quickTplSel');
+if(qSel)qSel.innerHTML=templates.map((t,i)=>`<option value="${i+1}" ${i+1===tpl?'selected':''}>#${i+1} ${t.n}</option>`).join('');
+let badge=document.getElementById('activeTplBadge');
+if(badge&&templates[tpl-1])badge.innerText=`Active: #${tpl} ${templates[tpl-1].n}`;
+}
+renderTemplates();
 function goTab(id){show(id);}
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
-function setTpl(n){tpl=n;for(let i=1;i<=10;i++) document.getElementById('tpl'+i).classList.toggle('on',i===n);buildPreview();}
-function getData(){return{name:val('fName'),role:val('fRole'),contact:val('fContact'),summary:val('fSummary'),edu:val('fEdu'),skills:val('fSkills'),proj:val('fProj')};}
-function val(id){return document.getElementById(id).value.trim();}
-function esc(s){return s.replace(/</g,'&lt;');}
+function setTpl(n){tpl=n;renderTemplates();buildPreview();}
+function selectTemplateAndBuild(n){setTpl(n);goTab('builder');}
+function setEdStep(n,btn){
+document.querySelectorAll('.step-tab').forEach(b=>b.classList.remove('on'));
+if(btn)btn.classList.add('on');
+document.querySelectorAll('.ed-pane').forEach(p=>p.classList.remove('on'));
+let el=document.getElementById('edStep'+n);if(el)el.classList.add('on');
+}
+function handlePhoto(inp){
+if(!inp.files||!inp.files[0])return;
+let r=new FileReader();
+r.onload=e=>{
+photoData=e.target.result;
+let th=document.getElementById('portraitThumb');
+if(th)th.innerHTML=`<img src="${photoData}" alt="Portrait">`;
+buildPreview();
+};
+r.readAsDataURL(inp.files[0]);
+}
+function removePhoto(){
+photoData="";
+let inp=document.getElementById('photoInput');if(inp)inp.value="";
+let th=document.getElementById('portraitThumb');
+if(th)th.innerHTML=`<svg class="ico" style="margin:0;width:20px;height:20px;color:#E6C78B" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+buildPreview();
+}
+let eduItems=[{deg:'',inst:'',yr:''}];
+let projItems=[{title:'',desc:''}];
+let expItems=[{role:'',comp:'',dur:'',desc:''}];
+const domainSkills={
+tech:['HTML','CSS','JavaScript','TypeScript','React','Node.js','Python','Java','C++','SQL','MongoDB','Git','Docker','AWS','Kubernetes','REST APIs','Machine Learning','Data Structures'],
+medical:['Clinical Diagnosis','Patient Care','Electronic Health Records (EHR)','Surgery Assistance','Emergency Triage','Pharmacology','HIPAA Compliance','Medical Ethics','Diagnostic Imaging','ICU Management','Pediatrics','Telemedicine','CPR & ACLS','Clinical Research'],
+civil:['AutoCAD','Revit','STAAD.Pro','Structural Analysis','Site Supervision','Surveying','Concrete Technology','Quantity Surveying','Primavera P6','Geotechnical Engineering','BIM Modeling','Blueprint Reading','Safety Compliance (OSHA)','Estimation & Costing'],
+mechelec:['SolidWorks','ANSYS','CATIA','MATLAB','PLC Programming','CAD/CAM','Thermodynamics','HVAC Design','Circuit Design','PCB Layout','Robotics','Six Sigma','Lean Manufacturing','Quality Control'],
+finance:['Financial Modeling','Excel & VBA','Tally','SAP','QuickBooks','Auditing','Taxation','Risk Management','Budgeting','Corporate Finance','Financial Reporting','Equity Research','IFRS','Strategic Planning'],
+design:['Figma','Adobe Photoshop','Illustrator','After Effects','Premiere Pro','UI/UX Design','Wireframing','Prototyping','Typography','Brand Identity','Motion Graphics','Blender 3D','Video Editing'],
+marketing:['Digital Marketing','SEO/SEM','Google Analytics','Content Strategy','Social Media Management','CRM (Salesforce/HubSpot)','Lead Generation','Negotiation','B2B Sales','Talent Acquisition','Employee Relations','Payroll Management'],
+lawedu:['Legal Research','Contract Drafting','Litigation','Corporate Law','Curriculum Design','Classroom Management','Lesson Planning','Educational Technology','Guest Relations','Event Management','Culinary Arts','Front Office Operations']
+};
+function renderEdu(){
+document.getElementById('eduList').innerHTML=eduItems.map((e,i)=>`<div class="rep-item"><div class="rep-head"><span>Education #${i+1}</span>${eduItems.length>1?`<button class="rep-del" onclick="delEdu(${i})">Remove</button>`:''}</div><input value="${esc(e.deg)}" oninput="eduItems[${i}].deg=this.value;buildPreview()" placeholder="Degree / Course (e.g. B.Tech CSE)"><div class="grid g2" style="margin-top:8px"><input value="${esc(e.inst)}" oninput="eduItems[${i}].inst=this.value;buildPreview()" placeholder="Institution / University"><input value="${esc(e.yr)}" oninput="eduItems[${i}].yr=this.value;buildPreview()" placeholder="Year / CGPA (e.g. 2024 - 2028 • 9.1 CGPA)"></div></div>`).join('');
+}
+function addEdu(){eduItems.push({deg:'',inst:'',yr:''});renderEdu();}
+function delEdu(i){eduItems.splice(i,1);renderEdu();buildPreview();}
+function renderProj(){
+document.getElementById('projList').innerHTML=projItems.map((p,i)=>`<div class="rep-item"><div class="rep-head"><span>Project #${i+1}</span>${projItems.length>1?`<button class="rep-del" onclick="delProj(${i})">Remove</button>`:''}</div><input value="${esc(p.title)}" oninput="projItems[${i}].title=this.value;buildPreview()" placeholder="Project Title (e.g. CareerCraft AI)"><textarea style="margin-top:8px;min-height:68px" oninput="projItems[${i}].desc=this.value;buildPreview()" placeholder="What did you build &amp; tech stack used?">${esc(p.desc)}</textarea></div>`).join('');
+}
+function addProj(){projItems.push({title:'',desc:''});renderProj();}
+function delProj(i){projItems.splice(i,1);renderProj();buildPreview();}
+function renderExp(){
+document.getElementById('expList').innerHTML=expItems.map((x,i)=>`<div class="rep-item"><div class="rep-head"><span>Experience #${i+1}</span>${expItems.length>1?`<button class="rep-del" onclick="delExp(${i})">Remove</button>`:''}</div><div class="grid g2"><input value="${esc(x.role)}" oninput="expItems[${i}].role=this.value;buildPreview()" placeholder="Role / Position (e.g. Software Intern)"><input value="${esc(x.comp)}" oninput="expItems[${i}].comp=this.value;buildPreview()" placeholder="Company / Organization"></div><input style="margin-top:8px" value="${esc(x.dur)}" oninput="expItems[${i}].dur=this.value;buildPreview()" placeholder="Duration (e.g. May 2025 - Aug 2025)"><textarea style="margin-top:8px;min-height:68px" oninput="expItems[${i}].desc=this.value;buildPreview()" placeholder="Key achievements &amp; impact...">${esc(x.desc)}</textarea></div>`).join('');
+}
+function addExp(){expItems.push({role:'',comp:'',dur:'',desc:''});renderExp();}
+function delExp(i){expItems.splice(i,1);renderExp();buildPreview();}
+function renderSkillBank(){
+let cur=val('fSkills').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+let dom=document.getElementById('skillDomain')?document.getElementById('skillDomain').value:'tech';
+let list=domainSkills[dom]||domainSkills.tech;
+let el=document.getElementById('skillBank');
+if(el)el.innerHTML=list.map(s=>`<button type="button" class="skill-pick ${cur.includes(s.toLowerCase())?'added':''}" onclick="toggleSkill('${s.replace(/'/g,"\\'")}')">${cur.includes(s.toLowerCase())?'✓ ':'+ '}${s}</button>`).join('');
+}
+function toggleSkill(s){
+let arr=val('fSkills').split(',').map(x=>x.trim()).filter(Boolean);
+let idx=arr.findIndex(x=>x.toLowerCase()===s.toLowerCase());
+if(idx>-1)arr.splice(idx,1);else arr.push(s);
+document.getElementById('fSkills').value=arr.join(', ');
+renderSkillBank();buildPreview();
+}
+function aiSuggestSkills(){
+let dom=document.getElementById('skillDomain')?document.getElementById('skillDomain').value:'tech';
+let role=(val('fRole')+' '+val('fJD')).toLowerCase();
+let sug=(domainSkills[dom]||domainSkills.tech).slice(0,7);
+if(role.includes('doctor')||role.includes('medic')||role.includes('nurse')||role.includes('clinic'))sug=domainSkills.medical.slice(0,7);
+else if(role.includes('civil')||role.includes('struct')||role.includes('construct'))sug=domainSkills.civil.slice(0,7);
+else if(role.includes('mech')||role.includes('electr')||role.includes('cad'))sug=domainSkills.mechelec.slice(0,7);
+else if(role.includes('financ')||role.includes('account')||role.includes('audit'))sug=domainSkills.finance.slice(0,7);
+else if(role.includes('design')||role.includes('ui')||role.includes('ux'))sug=domainSkills.design.slice(0,7);
+else if(role.includes('market')||role.includes('sales')||role.includes('hr'))sug=domainSkills.marketing.slice(0,7);
+else if(role.includes('law')||role.includes('teach')||role.includes('hotel'))sug=domainSkills.lawedu.slice(0,7);
+let cur=val('fSkills').split(',').map(x=>x.trim()).filter(Boolean);
+sug.forEach(s=>{if(!cur.some(x=>x.toLowerCase()===s.toLowerCase()))cur.push(s);});
+document.getElementById('fSkills').value=cur.join(', ');
+renderSkillBank();buildPreview();
+document.getElementById('skillAiMsg').innerText=AI_API_KEY?'AI suggested skills for your target role.':'Added domain-matched skills ('+(val('fRole')||dom.toUpperCase())+'). Connect AI_API_KEY later for live AI suggestions.';
+}
+renderEdu();renderProj();renderExp();renderSkillBank();
+function adjFont(d){fontScale=Math.max(80,Math.min(125,fontScale+d*5));document.getElementById('fontPct').innerText=fontScale+'%';buildPreview();}
+function setZoom(z,btn){
+canvasZoom=z;
+if(btn){btn.parentElement.querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+let pv=document.getElementById('preview');
+if(pv)pv.style.transform=`scale(${canvasZoom})`;
+}
+function fillSampleInEditor(){
+document.getElementById('fName').value=sampleData.name;
+document.getElementById('fRole').value=sampleData.role;
+document.getElementById('fEmail').value=sampleData.email;
+document.getElementById('fPhone').value=sampleData.phone;
+document.getElementById('fLoc').value=sampleData.loc;
+document.getElementById('fLink').value=sampleData.link;
+document.getElementById('fSummary').value=sampleData.summary;
+document.getElementById('fSkills').value=sampleData.skills;
+eduItems=[{deg:'B.Tech, Computer Science',inst:'Chaitanya Deemed to be University',yr:'2024 - 2028 • 9.2 CGPA'},{deg:'Intermediate (MPC)',inst:'Narayana Junior College',yr:'2022 - 2024 • 94%'}];
+projItems=[{title:'CareerCraft AI',desc:'AI-powered resume builder and real-time ATS analyzer.'},{title:'Portfolio Studio',desc:'Responsive personal portfolio in Midnight Obsidian design.'}];
+expItems=[{role:'Software Developer Intern',comp:'TechNova Labs',dur:'May 2025 - Aug 2025',desc:'Built REST APIs and improved page load speed by 35%.'}];
+renderEdu();renderProj();renderExp();renderSkillBank();buildPreview();
+}
+function resetResume(){
+['fName','fRole','fEmail','fPhone','fLoc','fLink','fSummary','fSkills','fJD'].forEach(id=>{let el=document.getElementById(id);if(el)el.value='';});
+eduItems=[{deg:'',inst:'',yr:''}];projItems=[{title:'',desc:''}];expItems=[{role:'',comp:'',dur:'',desc:''}];
+renderEdu();renderProj();renderExp();renderSkillBank();removePhoto();goTab('builder');
+}
+function generateAITemplate(){
+let rType=val('aiTplType')||'Custom Role';
+let design=val('aiTplDesign')||'Modern Two-Column';
+let p=val('aiTplPrompt');
+let accent=document.getElementById('aiColAccent')?document.getElementById('aiColAccent').value:'#E6C78B';
+let bg=document.getElementById('aiColBg')?document.getElementById('aiColBg').value:'#FFFFFF';
+let fg=document.getElementById('aiColFg')?document.getElementById('aiColFg').value:'#0F172A';
+let title=`AI: ${rType.slice(0,16)}`;
+let desc=`${design}${p?' • '+p.slice(0,24):''}`;
+templates.unshift({n:title,d:desc,c:accent,mini:`background:${bg};border:2px solid ${accent};color:${fg}`,txt:rType.slice(0,8).toUpperCase(),accent:accent,bg:bg,fg:fg,mut:fg});
+tpl=1;renderTemplates();buildPreview();
+document.getElementById('aiTplMsg').innerText=AI_API_KEY?'Custom AI template generated and selected!':`Created custom "${title}" (${design}) with your color palette! Click it below to open the Resume Editor (connect AI_API_KEY later for full AI layout generation).`;
+}
+function buildFullResumeWithAI(){
+let d=getData();
+let role=d.role||'Aspiring Professional';
+let firstEdu=eduItems.find(e=>e.deg||e.inst);
+let study=firstEdu?[firstEdu.deg,firstEdu.inst].filter(Boolean).join(' at '):'my academic background';
+let topSkills=d.skills?d.skills.split(',').map(s=>s.trim()).filter(Boolean).slice(0,5).join(', '):'core domain skills';
+let hasExp=expItems.some(x=>x.role||x.comp);
+let hasProj=projItems.some(p=>p.title||p.desc);
+let natural=`Dedicated ${role} with ${study}. Experienced in ${topSkills}${hasExp?' with hands-on industry experience':''}${hasProj?' and practical project delivery':''}. Committed to delivering high-quality, measurable results and continuous growth.`;
+document.getElementById('fSummary').value=natural;
+buildPreview();
+document.getElementById('aiMsg').innerText=AI_API_KEY?'Summary generated with live AI.':'Drafted a natural summary using your Target Role, Education, and Skills. Connect AI_API_KEY later for live AI generation.';
+}
+function getData(){
+let contact=[val('fEmail'),val('fPhone'),val('fLoc'),val('fLink')].filter(Boolean).join(' • ');
+let edu=eduItems.map(e=>[e.deg,e.inst,e.yr].filter(Boolean).join(' — ')).filter(Boolean).join('\n');
+let proj=projItems.map(p=>[p.title,p.desc].filter(Boolean).join(' — ')).filter(Boolean).join('\n');
+let exp=expItems.map(x=>[[x.role,x.comp].filter(Boolean).join(' @ '),x.dur,x.desc].filter(Boolean).join(' • ')).filter(Boolean).join('\n');
+return{name:val('fName'),role:val('fRole'),email:val('fEmail'),phone:val('fPhone'),loc:val('fLoc'),link:val('fLink'),contact,summary:val('fSummary'),edu,skills:val('fSkills'),proj,exp};
+}
+function val(id){let el=document.getElementById(id);return el?el.value.trim():'';}
+function esc(s){return (s||'').replace(/</g,'&lt;');}
 function buildPreview(){
-let d=getData();let skills=d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join('');let edu=d.edu.split('\n').map(x=>`<li>${esc(x)}</li>`).join('');let proj=d.proj.split('\n').map(x=>`<li>${esc(x)}</li>`).join('');
-document.getElementById('preview').className='preview t'+tpl;
-document.getElementById('preview').innerHTML=`<h3>${esc(d.name||'Your Name')}</h3><div class="role">${esc(d.role||'Your Target Role')}</div><p class="mut">${esc(d.contact||'Email • Phone • City')}</p><h4>SUMMARY</h4><p>${esc(d.summary||'Write 2-3 lines about yourself.')}</p><h4>EDUCATION</h4><ul>${edu||'<li>Your education will appear here</li>'}</ul><h4>SKILLS</h4><div>${skills||'<span class="tag">Your Skills</span>'}</div><h4>PROJECTS</h4><ul>${proj||'<li>Your projects will appear here</li>'}</ul><p class="mut" style="margin-top:18px">Made with CareerCraft AI • Forge Beyond The Real</p>`;}
-function useSample(){document.getElementById('fName').value=sampleData.name;document.getElementById('fRole').value=sampleData.role;document.getElementById('fContact').value=sampleData.contact;document.getElementById('fSummary').value=sampleData.summary;document.getElementById('fEdu').value=sampleData.edu;document.getElementById('fSkills').value=sampleData.skills;document.getElementById('fProj').value=sampleData.proj;buildPreview();goTab('builder');alert('Sample loaded! Now replace name with your own details.');}
+let d=getData();
+let t=templates[tpl-1]||templates[0];
+let pv=document.getElementById('preview');
+pv.className='a4-sheet';
+pv.style.setProperty('--tpl-accent',t.accent||'#E6C78B');
+pv.style.setProperty('--tpl-bg',t.bg||'#FFFFFF');
+pv.style.setProperty('--tpl-fg',t.fg||'#0F172A');
+pv.style.setProperty('--tpl-mut',t.mut||'#475569');
+pv.style.fontSize=(fontScale/100)+'em';
+pv.style.transform=`scale(${canvasZoom})`;
+let showP=document.getElementById('showPhoto')?document.getElementById('showPhoto').checked:false;
+let shape=document.getElementById('photoShape')?document.getElementById('photoShape').value:'50%';
+let pZoom=document.getElementById('photoZoom')?document.getElementById('photoZoom').value:100;
+let photoHtml=(showP&&photoData)?`<div class="a4-photo" style="border-radius:${shape}"><img src="${photoData}" style="transform:scale(${pZoom/100})"></div>`:'';
+let skills=d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag" style="color:var(--tpl-accent);background:rgba(230,199,139,.14);border-color:rgba(230,199,139,.35)">${esc(s)}</span>`).join('');
+let edu=d.edu.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+let proj=d.proj.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+let exp=d.exp.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+let hasContent=d.name||d.role||d.summary||edu||skills||proj||exp;
+let rightBody=hasContent?`${d.summary?`<h4>SUMMARY</h4><p>${esc(d.summary)}</p>`:''}${exp?`<h4>EXPERIENCE</h4><ul>${exp}</ul>`:''}${edu?`<h4>EDUCATION</h4><ul>${edu}</ul>`:''}${proj?`<h4>PROJECTS</h4><ul>${proj}</ul>`:''}`:`<div class="a4-empty"><b style="color:var(--tpl-fg)">Your Live A4 Canvas is Ready</b><p style="font-size:12.5px;margin-top:6px">Fill in the blank fields on the left—or click <b>Fill Sample Data</b>—to watch your resume render in real time.</p></div>`;
+pv.innerHTML=`<div class="a4-side">${photoHtml}<h3>${esc(d.name||'YOUR FULL NAME')}</h3><div class="role">${esc(d.role||'Target Role / Professional Title')}</div>${(d.email||d.phone||d.loc||d.link)?`<h4>CONTACT</h4>${d.email?`<p>${esc(d.email)}</p>`:''}${d.phone?`<p>${esc(d.phone)}</p>`:''}${d.loc?`<p>${esc(d.loc)}</p>`:''}${d.link?`<p>${esc(d.link)}</p>`:''}`:''}${skills?`<h4>SKILLS</h4><div>${skills}</div>`:''}</div><div class="a4-main">${rightBody}</div>`;
+}
+function useSample(){fillSampleInEditor();goTab('builder');alert('Sample loaded! Now replace name with your own details.');}
 function aiImprove(){let jd=val('fJD');let msg='AI Suggestion: Start summary with Built / Designed / Developed. ';if(jd)msg+='Keywords: '+jd.split(/[, ]+/).slice(0,6).join(', ');else msg+='Paste Job Description for better keywords.';document.getElementById('aiMsg').innerHTML=msg;let s=document.getElementById('fSummary');if(s.value&&!s.value.includes('Built'))s.value='Built academic projects and developed skills in '+val('fSkills')+'. '+s.value;buildPreview();}
-function askLoginForPDF(){let u=JSON.parse(localStorage.getItem('cc_user')||'null');if(u){window.print();return;}document.getElementById('loginModal').classList.add('show');}
+function askLoginForPDF(){
+let name=val('fName');
+if(!name){document.getElementById('popMsg').innerText='';document.getElementById('loginModal').classList.add('show');return;}
+downloadDirectPDF(name);
+}
 function closeModal(){document.getElementById('loginModal').classList.remove('show');}
-function doLoginAndDownload(){let n=val('popName'),e=val('popEmail'),p=val('popPass');if(!n||!e||!p)return document.getElementById('popMsg').innerText='Please fill all fields.';if(p.length<6)return document.getElementById('popMsg').innerText='Password min 6 characters.';localStorage.setItem('cc_user',JSON.stringify({name:n,email:e,pass:p}));closeModal();setTimeout(()=>window.print(),300);}
+function doLoginAndDownload(){
+let n=val('popName');
+if(!n){document.getElementById('popMsg').innerText='Please enter your name.';return;}
+document.getElementById('fName').value=n;
+buildPreview();
+closeModal();
+downloadDirectPDF(n);
+}
+function downloadDirectPDF(name){
+let pv=document.getElementById('preview');
+if(typeof html2pdf==='undefined'){window.print();return;}
+let clone=pv.cloneNode(true);
+clone.style.transform='none';
+clone.style.boxShadow='none';
+clone.style.borderRadius='0';
+clone.style.width='794px';
+let wrap=document.createElement('div');
+wrap.style.position='fixed';wrap.style.left='-9999px';wrap.style.top='0';
+wrap.appendChild(clone);
+document.body.appendChild(wrap);
+let fname=(name.replace(/[^a-z0-9]/gi,'_')||'CareerCraft')+'_Resume.pdf';
+html2pdf().set({margin:0,filename:fname,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'px',format:[794,1123],orientation:'portrait'}}).from(clone).save().then(()=>{document.body.removeChild(wrap);});
+}
 function fileName(inp){if(inp.files[0])document.getElementById('fileMsg').innerText='Selected: '+inp.files[0].name;}
 function analyzeFromBuilder(){document.getElementById('anaText').value=`${getData().name}\n${getData().role}\n${getData().contact}\n\nSUMMARY\n${getData().summary}\n\nEDUCATION\n${getData().edu}\n\nSKILLS\n${getData().skills}\n\nPROJECTS\n${getData().proj}`;goTab('analyzer');analyze();}
+const jobRoles=[
+"Software Engineer","Software Developer","Full-Stack Developer","Frontend Developer","Backend Developer","Web Developer","React Developer","Angular Developer","Vue.js Developer","Next.js Developer","Node.js Developer","Python Developer","Java Developer","C++ Developer","C# / .NET Developer","Go (Golang) Developer","Rust Developer","PHP / Laravel Developer","Ruby on Rails Developer","Mobile App Developer","Android Developer","iOS Developer","Flutter Developer","React Native Developer",
+"Data Scientist","Data Analyst","Business Intelligence Analyst","Data Engineer","Machine Learning Engineer","AI Engineer","Deep Learning Engineer","NLP Engineer","Computer Vision Engineer","MLOps Engineer","Generative AI Engineer","Prompt Engineer","Research Scientist","Quantitative Analyst","Statistician",
+"Cloud Architect","Cloud Engineer","AWS Solutions Architect","Azure Cloud Engineer","Google Cloud Engineer","DevOps Engineer","Site Reliability Engineer (SRE)","Kubernetes Administrator","Platform Engineer","Release Engineer","System Administrator","Linux Administrator","Network Engineer",
+"Cybersecurity Analyst","Information Security Engineer","Penetration Tester","Ethical Hacker","Security Architect","SOC Analyst","Cloud Security Engineer","Application Security Engineer",
+"UI/UX Designer","Product Designer","UX Researcher","Graphic Designer","Visual Designer","Interaction Designer","Motion Designer","3D Artist","Game Developer","Unity Developer","Unreal Engine Developer",
+"Product Manager","Associate Product Manager","Technical Product Manager","Project Manager","Scrum Master","Agile Coach","Business Analyst","Program Manager","Operations Manager","Management Consultant","Strategy Analyst",
+"QA Engineer","Software Test Engineer","Automation Test Engineer","SDET","Performance Test Engineer",
+"Database Administrator (DBA)","SQL Developer","ETL Developer","Blockchain Developer","Smart Contract Developer","Web3 Developer","Embedded Systems Engineer","Firmware Engineer","IoT Engineer","Robotics Engineer","VLSI Design Engineer","Hardware Engineer",
+"Mechanical Engineer","Civil Engineer","Electrical Engineer","Electronics Engineer","Chemical Engineer","Aerospace Engineer","Biomedical Engineer",
+"Digital Marketing Specialist","SEO Specialist","Content Strategist","Social Media Manager","Growth Marketer","Performance Marketer","Sales Engineer","Account Executive","Business Development Associate","HR Specialist","Talent Acquisition Recruiter",
+"Financial Analyst","Investment Banking Analyst","Accountant","Chartered Accountant","Risk Analyst","Supply Chain Analyst",
+"Software Engineering Intern","Data Science Intern","Web Development Intern","UI/UX Design Intern","Graduate Trainee Engineer","Fresher / Entry-Level"
+];
+(function(){let dl=document.getElementById('jobRolesList');if(dl)dl.innerHTML=jobRoles.map(r=>`<option value="${r}">`).join('');})();
 function analyze(){
 let t=val('anaText');if(t.length<50)return document.getElementById('anaResult').innerHTML='<p class="small">Please paste more text (min 50 characters).</p>';
 let low=t.toLowerCase();let score=0;let feeds=[];
-let checks=[['email',low.includes('@'),'Email found — good!','Email missing — add Email + Phone.'],['phone',/\d{10}/.test(low),'Phone number found.','Add 10-digit phone number.'],['skills',/(python|html|css|javascript|java|sql|figma|git)/.test(low),'Skills found.','Add Python / HTML / JavaScript skills.'],['project',low.includes('project'),'Project section found.','Add 1-2 projects.'],['education',/(b\.tech|btech|degree|university|college|intermediate)/.test(low),'Education found.','Add Degree / College details.'],['action',/(built|developed|designed|created|managed|achieved)/.test(low),'Strong action words used!','Use Built / Developed / Designed.'],['length',t.length>600,'Length is sufficient.','Resume too short — expand Summary + Projects.']];
-checks.forEach(c=>{if(c[1]){score+=14;feeds.push(`<div class="feed good">✅ ${c[2]}</div>`);}else{feeds.push(`<div class="feed bad">⚠ ${c[3]}</div>`);}});
+let role=val('anaRole')||'Target Role';
+let hasEmail=low.includes('@'),hasPhone=/\d{10}/.test(low),hasSkills=/(python|html|css|javascript|java|sql|figma|git|react|node|c\+\+|aws|docker)/.test(low),hasProj=low.includes('project'),hasEdu=/(b\.tech|btech|degree|university|college|intermediate|b\.sc|m\.tech|mba)/.test(low),hasAct=/(built|developed|designed|created|managed|achieved|led|implemented)/.test(low),hasLen=t.length>600;
+let checks=[['email',hasEmail,'Email found — good!','Email missing — add Email + Phone.'],['phone',hasPhone,'Phone number found.','Add 10-digit phone number.'],['skills',hasSkills,'Skills found.','Add relevant technical skills.'],['project',hasProj,'Project section found.','Add 1-2 projects.'],['education',hasEdu,'Education found.','Add Degree / College details.'],['action',hasAct,'Strong action words used!','Use Built / Developed / Designed.'],['length',hasLen,'Length is sufficient.','Resume too short — expand Summary + Projects.']];
+let okIco=`<svg class="ico" style="color:#22C55E" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>`;
+let warnIco=`<svg class="ico" style="color:#E6C78B" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`;
+checks.forEach(c=>{if(c[1]){score+=14;feeds.push(`<div class="feed good">${okIco}${c[2]}</div>`);}else{feeds.push(`<div class="feed bad">${warnIco}${c[3]}</div>`);}});
 score=Math.min(98,score);
-document.getElementById('statScore').innerText=score+'/100';
-let verdict=score>=80?'Excellent! Ready for HR + ATS.':score>=60?'Good! Few improvements will make it best.':'Needs improvement — follow suggestions.';
-document.getElementById('anaResult').innerHTML=`<div class="scorebox"><div class="big"><span>${score}</span></div><div><b>ATS Score: ${score}/100 — Calculated from YOUR resume</b><p class="small">${verdict}</p></div></div><div style="margin-top:14px">${feeds.join('')}</div>`;}
+let sScore=document.getElementById('statScore');if(sScore)sScore.innerText=score+'/100';
+let verdict=score>=80?'Excellent! Ready for HR &amp; ATS.':score>=60?'Good! A few refinements will maximize your score.':'Needs improvement — follow the recommendations below.';
+let circ=2*Math.PI*44,offset=circ-(score/100)*circ;
+let contactPct=(hasEmail?50:0)+(hasPhone?50:0);
+let skillsPct=hasSkills?100:20;
+let projPct=hasProj?100:15;
+let eduPct=hasEdu?100:20;
+let impactPct=(hasAct?60:15)+(hasLen?40:10);
+document.getElementById('anaResult').innerHTML=`
+<div class="score-card">
+<div class="scorebox">
+<svg width="110" height="110" viewBox="0 0 110 110">
+<circle cx="55" cy="55" r="44" fill="none" stroke="rgba(165,180,235,.16)" stroke-width="10"/>
+<circle cx="55" cy="55" r="44" fill="none" stroke="#E6C78B" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 55 55)"/>
+<text x="55" y="61" text-anchor="middle" fill="#F7E7CE" font-size="24" font-weight="800">${score}</text>
+</svg>
+<div>
+<span style="font-size:11px;letter-spacing:2px;font-weight:800;color:#E6C78B">ATS SCORE FOR ${esc(role.toUpperCase())}</span>
+<div style="font-size:20px;font-weight:800;color:#F7E7CE;margin-top:4px">${score} / 100</div>
+<p class="small" style="margin-top:4px">${verdict}</p>
+</div>
+</div>
+<div class="bar-chart">
+<div class="bar-row"><span>Contact Info</span><div class="bar-track"><div class="bar-fill" style="width:${contactPct}%"></div></div><span>${contactPct}%</span></div>
+<div class="bar-row"><span>Skills Match</span><div class="bar-track"><div class="bar-fill" style="width:${skillsPct}%"></div></div><span>${skillsPct}%</span></div>
+<div class="bar-row"><span>Projects</span><div class="bar-track"><div class="bar-fill" style="width:${projPct}%"></div></div><span>${projPct}%</span></div>
+<div class="bar-row"><span>Education</span><div class="bar-track"><div class="bar-fill" style="width:${eduPct}%"></div></div><span>${eduPct}%</span></div>
+<div class="bar-row"><span>Impact &amp; Depth</span><div class="bar-track"><div class="bar-fill" style="width:${impactPct}%"></div></div><span>${impactPct}%</span></div>
+</div>
+<div class="flow-chart">
+<div class="flow-node ${contactPct===100?'ok':''}">1. Contact</div><span class="flow-arrow">→</span>
+<div class="flow-node ${hasSkills?'ok':''}">2. Skills</div><span class="flow-arrow">→</span>
+<div class="flow-node ${hasProj&&hasEdu?'ok':''}">3. Projects &amp; Edu</div><span class="flow-arrow">→</span>
+<div class="flow-node ${score>=80?'ok':''}">4. ATS Ready</div>
+</div>
+</div>
+<div style="margin-top:14px">${feeds.join('')}</div>`;}
 function saveResume(){let d=getData();if(!d.name)return alert('Please fill Name.');let list=JSON.parse(localStorage.getItem('cc_saved')||'[]');list.unshift({name:d.name,role:d.role,date:new Date().toLocaleString('en-IN'),tpl:tpl});localStorage.setItem('cc_saved',JSON.stringify(list));document.getElementById('saveMsg').innerText='Saved! Open Menu → Saved Resumes.';renderSaved();}
-function renderSaved(){let list=JSON.parse(localStorage.getItem('cc_saved')||'[]');document.getElementById('statSaved').innerText=list.length;document.getElementById('savedList').innerHTML=list.length?list.map((s,i)=>`<div class="saved"><div><b>${esc(s.name)}</b><p class="small">${esc(s.role)} • Template ${s.tpl} • ${s.date}</p></div><button class="btn2" style="margin:0" onclick="loadSaved(${i})">Open</button></div>`).join(''):'<p class="small">Nothing saved yet.</p>';}
+function renderSaved(){let list=JSON.parse(localStorage.getItem('cc_saved')||'[]');let sSaved=document.getElementById('statSaved');if(sSaved)sSaved.innerText=list.length;document.getElementById('savedList').innerHTML=list.length?list.map((s,i)=>`<div class="saved"><div><b>${esc(s.name)}</b><p class="small">${esc(s.role)} • Template ${s.tpl} • ${s.date}</p></div><button class="btn2" style="margin:0" onclick="loadSaved(${i})">Open</button></div>`).join(''):'<p class="small">Nothing saved yet.</p>';}
 function loadSaved(i){let l=JSON.parse(localStorage.getItem('cc_saved')||'[]');let s=l[i];document.getElementById('fName').value=s.name;document.getElementById('fRole').value=s.role;setTpl(s.tpl);goTab('builder');}
 function clearSaved(){localStorage.removeItem('cc_saved');renderSaved();}
 function quickQ(q){document.getElementById('chatIn').value=q;askAI();}
