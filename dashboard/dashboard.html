@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerCraft AI — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="top">
+<div class="logo" onclick="goTab('home')" style="cursor:pointer;display:flex;align-items:center;gap:12px">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CareerCraft AI Logo">
+<defs>
+<linearGradient id="ccGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#FFF3D6"/>
+<stop offset="45%" stop-color="#E6C78B"/>
+<stop offset="100%" stop-color="#B8860B"/>
+</linearGradient>
+<linearGradient id="ccObs" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#161F3D"/>
+<stop offset="100%" stop-color="#070A14"/>
+</linearGradient>
+</defs>
+<polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="url(#ccObs)" stroke="url(#ccGold)" stroke-width="2"/>
+<polygon points="24,7 38,15 38,33 24,41 10,33 10,15" fill="none" stroke="rgba(230,199,139,0.28)" stroke-width="1"/>
+<path d="M29 17.5C27.5 16 25.4 15.2 23 15.2C18.2 15.2 14.5 19.1 14.5 24C14.5 28.9 18.2 32.8 23 32.8C25.5 32.8 27.6 31.9 29.1 30.3" stroke="url(#ccGold)" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M28 19L30.2 22.8L34 24L30.2 25.2L28 29L25.8 25.2L22 24L25.8 22.8L28 19Z" fill="url(#ccGold)"/>
+</svg>
+<span>CAREERCRAFT <span style="font-size:22px">AI</span></span>
+</div>
+</div>
+
+<div class="wrap">
+<div id="home" class="page show">
+<div class="glass">
+<h1>Welcome to CareerCraft,<br><i>Choose Your Portal.</i></h1>
+<p class="small" style="margin-top:8px">Access every tool from one Midnight Obsidian &amp; Champagne Gold command center.</p>
+<div class="portal-grid">
+<button class="portal-card" onclick="goTab('templates')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 14l2 2 4-4"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>AI Resume Builder</h3>
+<p>Choose from 28+ templates or generate one with AI, then build your resume.</p>
+</button>
+<button class="portal-card" onclick="goTab('analyzer')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume Analyzer</h3>
+<p>Check your real-time ATS score and get actionable feedback on skills and impact.</p>
+</button>
+<button class="portal-card" onclick="goTab('sample')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume Sample</h3>
+<p>Explore a recruiter-ready student resume example and load it into the builder.</p>
+</button>
+<button class="portal-card" onclick="goTab('ai')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Resume AI Assistant</h3>
+<p>Get instant help with summaries, project explanations, skills, and interview prep.</p>
+</button>
+<button class="portal-card" onclick="goTab('about')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 11v5M12 8h.01"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>About CareerCraft</h3>
+<p>Learn how CareerCraft AI empowers students and freshers to launch their careers.</p>
+</button>
+<button class="portal-card" onclick="goTab('help')">
+<div class="portal-top"><div class="portal-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#ccGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><span class="portal-arrow">OPEN PORTAL →</span></div>
+<h3>Website Guide &amp; Help</h3>
+<p>Step-by-step guide to templates, AI Resume Builder, ATS Analyzer, and PDF export.</p>
+</button>
+</div>
+</div>
+</div>
+
+<div id="templates" class="page">
+<div class="glass">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><h1>Select a Template,<br><i>Or Generate One with AI.</i></h1><p class="small" style="margin-top:6px">Pick any of our 28+ curated templates to launch the AI Resume Builder.</p></div>
+<button class="btn2" style="margin:0" onclick="goTab('home')">← Back to Portals</button>
+</div>
+<div class="ai-tpl-box">
+<span style="font-size:11px;letter-spacing:2px;font-weight:800;color:#E6C78B">✨ CUSTOM AI TEMPLATE BUILDER (API READY)</span>
+<p class="small" style="margin-top:4px">Pick your own color palette, design style, and resume type so AI generates the exact template you want.</p>
+<div class="grid g3" style="margin-top:12px">
+<div><label style="margin:0 0 6px">Resume Type / Role</label><input id="aiTplType" placeholder="e.g. Software Engineer, Doctor, Civil Engineer"></div>
+<div><label style="margin:0 0 6px">Design Layout Style</label><select id="aiTplDesign"><option>Modern Two-Column</option><option>Executive Minimal</option><option>Creative Portfolio</option><option>ATS Classic</option><option>Dark Luxury</option></select></div>
+<div><label style="margin:0 0 6px">Custom Color Palette</label>
+<div style="display:flex;gap:8px;align-items:center;background:#121931;border:1px solid rgba(230,199,139,.26);border-radius:14px;padding:6px 10px">
+<span class="small">Accent</span><input type="color" id="aiColAccent" value="#E6C78B" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+<span class="small">BG</span><input type="color" id="aiColBg" value="#FFFFFF" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+<span class="small">Text</span><input type="color" id="aiColFg" value="#0F172A" style="width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer">
+</div>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<input id="aiTplPrompt" style="flex:1;min-width:220px" placeholder="Extra design notes for AI (e.g. bold headings, clean spacing, executive vibe)...">
+<button class="btn" style="margin:0" onclick="generateAITemplate()">✨ Generate Custom AI Template</button>
+</div>
+<p class="small" id="aiTplMsg" style="margin-top:8px;color:#E6C78B"></p>
+</div>
+<div class="tpl-select-grid" id="tplFullGrid"></div>
+</div>
+</div>
+
+<div id="builder" class="page">
+<div class="ed-bar">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button class="btn2" style="margin:0" onclick="goTab('templates')"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Change / Generate Template</button>
+<span class="active-badge" id="activeTplBadge">Active: #1 Dreamy Glass</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button class="btn2" style="margin:0" onclick="fillSampleInEditor()"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Fill Sample Data</button>
+<button class="btn" style="margin:0" onclick="askLoginForPDF()"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Download Resume PDF</button>
+</div>
+</div>
+
+<div class="ed-layout">
+<div class="glass">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<span class="small" style="font-weight:700;color:#E6C78B">✦ Quick Template Switch:</span>
+<select id="quickTplSel" onchange="setTpl(+this.value)" style="flex:1;min-width:180px;padding:9px 12px"></select>
+</div>
+
+<div class="step-tabs">
+<button class="step-tab on" onclick="setEdStep(1,this)">1. Personal</button>
+<button class="step-tab" onclick="setEdStep(2,this)">2. Summary</button>
+<button class="step-tab" onclick="setEdStep(3,this)">3. Education</button>
+<button class="step-tab" onclick="setEdStep(4,this)">4. Skills</button>
+<button class="step-tab" onclick="setEdStep(5,this)">5. Projects</button>
+<button class="step-tab" onclick="setEdStep(6,this)">6. Experience</button>
+</div>
+
+<div id="edStep1" class="ed-pane on">
+<div class="portrait-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<div class="portrait-thumb" id="portraitThumb"><svg class="ico" style="margin:0;width:20px;height:20px;color:#E6C78B" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+<div><div style="font-size:12.5px;font-weight:800;color:#F7E7CE">Profile Portrait (High-DPI)</div><div style="font-size:11px;color:#A7B1C8">Crisp studio framing on your A4 resume</div></div>
+</div>
+<label style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="showPhoto" checked onchange="buildPreview()" style="width:auto"> Show on Resume</label>
+</div>
+<div class="portrait-row">
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+<button class="btn2" style="margin:0;padding:8px 14px" onclick="document.getElementById('photoInput').click()"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>Upload Photo</button>
+<button class="btn2" style="margin:0;padding:8px 12px" onclick="removePhoto()">Remove</button>
+<select id="photoShape" onchange="buildPreview()" style="width:auto;padding:8px 12px"><option value="50%">Circle</option><option value="16px">Rounded</option><option value="4px">Square</option></select>
+<span class="small" style="margin-left:auto">Zoom:</span>
+<input type="range" id="photoZoom" min="100" max="200" value="100" oninput="buildPreview()" style="width:90px;padding:0">
+</div>
+</div>
+<div class="grid g2">
+<div><label>Full Name *</label><input id="fName" oninput="buildPreview()" placeholder="e.g. Aarav Sharma"></div>
+<div><label>Target Role / Headline *</label><input id="fRole" oninput="buildPreview()" placeholder="e.g. Senior Full-Stack &amp; AI Engineer"></div>
+<div><label>Email Address</label><input id="fEmail" oninput="buildPreview()" placeholder="aarav@domain.com"></div>
+<div><label>Phone Number</label><input id="fPhone" oninput="buildPreview()" placeholder="+91 98765 43210"></div>
+<div><label>Location</label><input id="fLoc" oninput="buildPreview()" placeholder="Hyderabad, India"></div>
+<div><label>LinkedIn / Portfolio URL</label><input id="fLink" oninput="buildPreview()" placeholder="linkedin.com/in/aaravsharma"></div>
+</div>
+</div>
+
+<div id="edStep2" class="ed-pane">
+<label>Professional Summary</label><textarea id="fSummary" oninput="buildPreview()" placeholder="Write 2-3 lines about yourself..."></textarea>
+<label>Target Job Description (Optional)</label><textarea id="fJD" placeholder="Paste job description here. AI will suggest matching keywords."></textarea>
+<div class="btns"><button class="btn" onclick="buildFullResumeWithAI()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>AI Summarize &amp; Build</button><button class="btn-dark" onclick="aiImprove()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>AI Polish</button></div>
+<p class="small" id="aiMsg" style="margin-top:10px"></p>
+</div>
+
+<div id="edStep3" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Education Entries</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addEdu()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Education</button>
+</div>
+<div id="eduList"></div>
+</div>
+
+<div id="edStep4" class="ed-pane">
+<label>1. Select Your Domain / Sector</label>
+<select id="skillDomain" onchange="renderSkillBank()">
+<option value="tech">Tech &amp; Software Engineering</option>
+<option value="medical">Healthcare &amp; Medicine (Doctor / Nurse / Pharma)</option>
+<option value="civil">Civil &amp; Construction Engineering</option>
+<option value="mechelec">Mechanical &amp; Electrical Engineering</option>
+<option value="finance">Business, Finance &amp; Accounting</option>
+<option value="design">Design, Creative &amp; Media</option>
+<option value="marketing">Marketing, Sales &amp; HR</option>
+<option value="lawedu">Law, Education &amp; Hospitality</option>
+</select>
+<label>2. Your Selected Skills (separated by comma)</label><textarea id="fSkills" oninput="buildPreview();renderSkillBank()" style="min-height:84px" placeholder="Click skills below or type your own..."></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px">
+<span style="font-size:12px;font-weight:800;color:#E6C78B">Click to Add Domain Skills:</span>
+<button class="btn-dark" style="margin:0;padding:7px 14px" onclick="aiSuggestSkills()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>AI Suggest Skills for Role</button>
+</div>
+<div class="skill-bank" id="skillBank"></div>
+<p class="small" id="skillAiMsg" style="margin-top:8px;color:#E6C78B"></p>
+</div>
+
+<div id="edStep5" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Projects</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addProj()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Project</button>
+</div>
+<div id="projList"></div>
+</div>
+
+<div id="edStep6" class="ed-pane">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<label style="margin:0">Experience / Internships</label>
+<button class="btn2" style="margin:0;padding:7px 14px" onclick="addExp()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Experience</button>
+</div>
+<div id="expList"></div>
+</div>
+
+<div class="btns no-print" style="margin-top:18px;border-top:1px solid rgba(230,199,139,.18);padding-top:12px">
+<button class="btn" style="margin:0" onclick="saveResume()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save Resume</button>
+<button class="btn2" style="margin:0" onclick="analyzeFromBuilder()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>Check ATS Score</button>
+<button class="btn2" style="margin:0" onclick="buildPreview()"><svg class="ico" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/></svg>Refresh</button>
+</div>
+<p class="small" id="saveMsg" style="margin-top:10px"></p>
+</div>
+
+<div>
+<div class="canvas-head">
+<span class="small" style="font-weight:700;color:#F7E7CE">📄 Live A4 Sheet (794 × 1123 px)</span>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<div class="ctrl-grp"><button class="ctrl-btn" onclick="adjFont(-1)">A-</button><span id="fontPct">100%</span><button class="ctrl-btn" onclick="adjFont(1)">A+</button></div>
+<div class="ctrl-grp">
+<button class="ctrl-btn" onclick="setZoom(0.68,this)">68%</button>
+<button class="ctrl-btn on" onclick="setZoom(0.82,this)">82%</button>
+<button class="ctrl-btn" onclick="setZoom(1,this)">100%</button>
+</div>
+</div>
+</div>
+<div class="a4-wrap">
+<div id="preview" class="a4-sheet"></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="analyzer" class="page"><div class="grid g2">
+<div class="glass"><h2>📊 Resume Analyzer</h2><p class="small">AI checks content, skills, format and completeness. Score is calculated from YOUR resume only.</p>
+<label>Upload Existing Resume (PDF / DOC)</label>
+<input type="file" id="fileUp" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="fileName(this)">
+<div class="upload-drop" onclick="document.getElementById('fileUp').click()">
+<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#E6C78B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="margin:auto;display:block"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 14.5L12 12l2.5 2.5"/></svg>
+<div style="font-size:13.5px;font-weight:800;color:#F7E7CE;margin-top:8px">Click to Choose Resume File</div>
+<div class="small" id="fileMsg" style="margin-top:4px">Supports PDF, DOC, DOCX, TXT • Instant Scan</div>
+</div>
+<label>Or Paste Your Resume Text Here</label><textarea id="anaText" style="min-height:170px" placeholder="Paste your resume text here..."></textarea>
+<label>Target Job Role (Choose from 120+ roles or type your own)</label>
+<input id="anaRole" list="jobRolesList" placeholder="Type or select any job role (e.g. Full-Stack Developer, Data Scientist)...">
+<datalist id="jobRolesList"></datalist>
+<button class="btn" onclick="analyze()">✨ Analyze My Resume</button>
+<div class="note"><b>How score is calculated:</b> Starts from 0. +14 for each correct point — Email, Phone, Skills, Projects, Education, Action Words, Length. Total max 98. If you remove Skills, score will drop. Try it.</div></div>
+<div class="glass"><h2>Analysis Result</h2><p class="small">Feedback + Suggestions + ATS Score</p>
+<div id="anaResult" style="margin-top:16px"><p class="small">Not analyzed yet. Your current score is 0. Paste your resume on the left and click Analyze. Score will be calculated now.</p></div></div>
+</div></div>
+
+<div id="saved" class="page"><div class="glass"><h2>💾 Saved Resumes</h2><p class="small">All your saved resumes in one place.</p>
+<div id="savedList" style="margin-top:16px" class="grid"></div>
+<button class="btn2" onclick="clearSaved()">🗑 Clear All Saved</button></div></div>
+
+<div id="sample" class="page"><div class="grid g2">
+<div class="glass"><h2>👁️ Sample Resume</h2><p class="small">This is only a <b>sample</b> to give you an idea.</p>
+<div style="background:rgba(230,199,139,.1);border:1px solid rgba(230,199,139,.3);border-radius:18px;padding:16px;margin-top:14px"><p><b>Sample Student:</b> Priya Sharma</p><p class="small" style="margin-top:6px">Name in large letters • Summary starts with Built / Developed • Skills - only 6 • Projects - 2 • Education - College + Year</p></div>
+<div class="btns"><button class="btn" onclick="useSample()">✨ Use This Sample in Builder</button><button class="btn2" onclick="goTab('builder')">Go To Builder</button></div></div>
+<div class="glass"><h2>Sample Preview</h2><div class="preview t1" style="margin-top:14px"><h3>PRIYA SHARMA</h3><div class="role">CSE Student | Aspiring Software Developer</div><p class="mut">priya@gmail.com • Hyderabad</p><h4>SUMMARY</h4><p>Motivated CSE student with strong interest in web development. Built academic projects using HTML, CSS, JavaScript and Python.</p><h4>EDUCATION</h4><ul><li>B.Tech, Computer Science — Chaitanya Deemed to be University (2024 - 2028)</li><li>Intermediate — 92%</li></ul><h4>SKILLS</h4><div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">Figma</span></div><h4>PROJECTS</h4><ul><li>CareerCraft AI — AI-powered resume builder and analyzer.</li><li>Student Portfolio Website — Personal portfolio with glassmorphism design.</li></ul></div></div>
+</div></div>
+
+<div id="ai" class="page"><div class="grid g2">
+<div class="glass"><h2>🤖 AI Assistant</h2><p class="small">Ask anything about Resume, Interview, Skills, Jobs.</p>
+<div class="chatbox" id="chatBox"><div class="msg ai">👋 Hi! I am CareerCraft AI. Ask me: <br>• “How to write summary?”<br>• “Interview questions for CSE?”<br>• “Improve my skills?”</div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="chatIn" placeholder="Ask AI anything..." onkeydown="if(event.key==='Enter')askAI()"><button class="btn" style="margin:0;padding:12px 22px" onclick="askAI()">Send →</button></div>
+<div style="margin-top:12px"><button class="chip" onclick="quickQ('How to write a good summary?')">How to write summary?</button><button class="chip" onclick="quickQ('Interview questions for CSE fresher?')">Interview Questions</button><button class="chip" onclick="quickQ('Which skills should I learn?')">Which skills?</button><button class="chip" onclick="quickQ('How to increase ATS score?')">Increase ATS Score?</button></div>
+<div class="note">Demo AI works offline without API Key. Full version will use OpenAI API + FastAPI + TiDB as per document.</div></div>
+<div class="glass"><h2>✨ What AI Can Do</h2><div class="grid" style="margin-top:12px">
+<button class="btn2" style="text-align:left" onclick="quickQ('Give me a strong professional summary for a CSE student')">📝 Get a Strong Summary</button>
+<button class="btn2" style="text-align:left" onclick="quickQ('Give me 5 project ideas for CSE student')">💡 Get Project Ideas</button>
+<button class="btn2" style="text-align:left" onclick="quickQ('Top interview questions for fresher')">🎤 Interview Practice</button>
+<button class="btn2" style="text-align:left" onclick="quickQ('How to explain my project in interview')">🗣️ How to Explain Project</button>
+</div></div>
+</div></div>
+
+<div id="about" class="page"><div class="glass"><h2>ℹ️ About CareerCraft AI</h2><p class="small" style="margin-top:10px">CareerCraft AI helps students create professional resumes with AI, analyze them, and improve ATS score.</p><p class="small" style="margin-top:10px"><b>Features:</b> AI Resume Builder • 10 Templates • AI Resume Analyzer • AI Assistant • Sample Resume • PDF Download • Multi-Language</p><button class="btn" onclick="goTab('builder')">Start Building →</button></div></div>
+
+<div id="help" class="page"><div class="glass">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><h2>🧭 Website Guide &amp; Help</h2><p class="small">Everything you need to build, analyze, and export a recruiter-ready resume.</p></div>
+<button class="btn2" style="margin:0" onclick="goTab('home')">← Back to Portals</button>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="stat"><b>1. Choose or AI-Generate a Template</b><p class="small" style="margin-top:6px">Open <b>AI Resume Builder</b> to pick from 28+ templates or describe your own style in the AI Template Generator.</p></div>
+<div class="stat"><b>2. Build in 6 Guided Steps</b><p class="small" style="margin-top:6px">Fill Personal details (with High-DPI portrait), Summary, multiple Education entries, clickable Skills + AI Skill Suggestions, Projects, and Experience.</p></div>
+<div class="stat"><b>3. Direct PDF Download</b><p class="small" style="margin-top:6px">Watch your Live A4 Sheet update in real time, adjust font size or zoom, and click <b>Download Resume PDF</b> to save it directly to your device.</p></div>
+<div class="stat"><b>4. ATS Analyzer &amp; AI Assistant</b><p class="small" style="margin-top:6px">Check your resume against 120+ target job roles with visual ATS charts, or ask the AI Assistant for summary &amp; interview tips.</p></div>
+</div>
+<div class="btns"><button class="btn" onclick="goTab('templates')">Start Building →</button><button class="btn2" onclick="goTab('analyzer')">Open ATS Analyzer</button><button class="btn2" onclick="goTab('ai')">Ask AI Assistant</button></div>
+</div></div>
+
+</div>
+
+<div class="modal" id="loginModal"><div class="modal-box"><h2>Download Resume PDF</h2><p>Enter your name to save your resume directly as a PDF.</p>
+<input id="popName" placeholder="Your Full Name">
+<button class="btn" style="width:100%" onclick="doLoginAndDownload()">Download PDF Now</button><button class="btn2" style="width:100%" onclick="closeModal()">Cancel</button><p id="popMsg" style="color:#E6C78B;font-weight:700"></p></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/analyzer.js"></script>
+</body>
+</html>
